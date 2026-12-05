@@ -13,6 +13,7 @@
       "place": "trento",
       "short": "UniTrento",
       "org": "University of Trento",
+      "name": "University of Trento",
       "network": "unitn_networks",
       "officialDomains": [
         "unitn.it"
@@ -28,6 +29,7 @@
       "place": "delft",
       "short": "TU Delft",
       "org": "TU Delft",
+      "name": "TU Delft",
       "network": "tudelft_networks",
       "officialDomains": [
         "tudelft.nl"
@@ -43,6 +45,7 @@
       "place": "london",
       "short": "QMUL",
       "org": "Queen Mary University of London",
+      "name": "Queen Mary University of London",
       "network": "qmuluni_networks",
       "officialDomains": [
         "qmul.ac.uk"
@@ -57,6 +60,7 @@
       "place": "trento",
       "short": "Trento",
       "org": "DISI lab",
+      "name": "Trento DISI lab",
       "labelSide": "left",
       "network": "trento_networks",
       "labelDy": 7,
@@ -73,6 +77,7 @@
       "place": "delft",
       "short": "Delft",
       "org": "Lab node",
+      "name": "TU Delft lab",
       "labelSide": "right",
       "network": "delft_networks",
       "labelDy": -12,
@@ -89,6 +94,7 @@
       "place": "london",
       "short": "London",
       "org": "QMUL Networks group",
+      "name": "QMUL Networks group",
       "labelSide": "left",
       "network": "qmul_networks",
       "labelDy": 0,
@@ -105,6 +111,7 @@
       "place": "hamilton",
       "short": "Hamilton",
       "org": "University of Waikato",
+      "name": "University of Waikato Computing",
       "labelSide": "left",
       "network": "waikato_networks",
       "labelDy": 0,
@@ -121,6 +128,7 @@
       "place": "guangzhou",
       "short": "Guangzhou",
       "org": "HKUST (Guangzhou)",
+      "name": "HKUST (Guangzhou) IoT Thrust",
       "labelSide": "left",
       "network": "hkustgz_networks",
       "labelDy": 0,
@@ -137,6 +145,7 @@
       "place": null,
       "short": "Global Elite Scholarships",
       "org": "Test node with no address",
+      "test": true,
       "marker": {
         "europe": {
           "x": 39.47,
@@ -166,5 +175,6 @@
       "label": "Deadline Desk",
       "why": "Another challenge site, run by another team: open contests and hackathons. Compass's assistant asks it only about those."
     }
-  ]
+  ],
+  "addNodeUrl": "https://github.com/SaraSopr/opportunity-compass/blob/main/ADD_YOUR_LAB.md"
 }

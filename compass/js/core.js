@@ -330,6 +330,23 @@ const DEGREE_NAME = { bachelor: "a bachelor's degree", master: "a master's degre
 const KNOWN_RULES = new Set(["no_phd", "mobility", "nationalities", "languages", "notes", "min_degree"]);
 
 /**
+ * Cut a quote at a sentence or word boundary, at most `max` characters, adding "…" only when cut.
+ *
+ * :param text: The quote.
+ * :param max: Maximum length, including the ellipsis.
+ */
+export function cutQuote(text, max = 200) {
+  const t = String(text).replace(/\s+/g, " ").trim();
+  if (t.length <= max) return t;
+  const head = t.slice(0, max - 1);
+  const sentence = Math.max(head.lastIndexOf(". "), head.lastIndexOf("! "), head.lastIndexOf("? "));
+  if (sentence >= max * 0.5) return head.slice(0, sentence + 1) + "…";
+  const space = head.lastIndexOf(" ");
+  const cut = space > 0 ? head.slice(0, space) : head;
+  return cut.replace(/[\s,;:.\-–—]+$/, "") + "…";
+}
+
+/**
  * A short country name for verdict text.
  *
  * :param code: ISO 3166-1 alpha-2.
@@ -357,71 +374,72 @@ export function assess(item, profile, today = localDate(), ctx = {}) {
   const rules = item.eligibility && typeof item.eligibility === "object" ? item.eligibility : null;
   const days = daysLeft(item.deadline, today);
   if (days !== null && days < 0) {
-    return { verdict: "not", label: "Not open to you: deadline passed", detail: "The call closed." };
+    return { verdict: "not", label: "Not open to you: deadline passed", detail: "Deadline rule: the call has closed." };
   }
   // Places for a university's own students: checked against the university in the profile.
   let ownStudent = null;
   if (item.access === "own_students") {
     const uni = ctx.uniLabel || "the publishing university";
     if (!profile.university) {
-      return { verdict: "check", label: "Check the call", detail: `For ${uni} students only. Add where you study to check.` };
+      return { verdict: "check", label: "Check the call", detail: `This place is only for ${uni} students. Add where you study and Compass can check: read the call.` };
     }
     if (!(ctx.uniOrigin && (profile.universityOrigins || []).includes(ctx.uniOrigin))) {
-      return { verdict: "not", label: "Not open to you: own students only", detail: `Only for students of ${uni}.` };
+      return { verdict: "not", label: "Not open to you: own students only", detail: `Own-students rule: this place is only for students of ${uni}, and you said you study elsewhere.` };
     }
     ownStudent = `${uni} student`;
   }
   if (!rules) {
     return ownStudent
-      ? { verdict: "looks", label: "Looks eligible", detail: `${ownStudent}. Other rules are on the call page.` }
-      : { verdict: "check", label: "Check the call", detail: "The call publishes no rules we can check." };
+      ? { verdict: "looks", label: "Looks eligible", detail: `You meet: ${ownStudent}. Compass cannot check the other rules: read the call.` }
+      : { verdict: "check", label: "Check the call", detail: "The call publishes no rules that Compass can check: read the call." };
   }
   const blocks = [];
   const unsure = [];
   const passes = ownStudent ? [ownStudent] : [];
 
   if (rules.no_phd === true) {
-    if (profile.hasPhd === "yes") blocks.push(["already hold a PhD", "The call is only for people without a doctorate."]);
-    else if (profile.hasPhd === "no") passes.push("No PhD");
-    else unsure.push("say whether you hold a PhD");
+    if (profile.hasPhd === "yes") blocks.push(["already hold a PhD", "PhD rule: you hold a PhD, and the call is only for people without one."]);
+    else if (profile.hasPhd === "no") passes.push("no PhD");
+    else unsure.push("the PhD rule until you say whether you hold a PhD");
   }
 
   if (rules.min_degree) {
     const need = DEGREE_RANK[rules.min_degree];
     const have = DEGREE_RANK[profile.degree];
-    if (need === undefined) unsure.push("degree rule not understood");
-    else if (have === undefined) unsure.push("add your highest degree");
-    else if (have < need) blocks.push(["degree", `The call asks for ${DEGREE_NAME[rules.min_degree]}.`]);
-    else passes.push(profile.degree === "master" ? "master's" : "bachelor's");
+    if (need === undefined) unsure.push("the degree rule, which it does not understand");
+    else if (have === undefined) unsure.push("the degree rule until you add your highest degree");
+    else if (have < need) blocks.push(["degree", `Degree rule: the call asks for ${DEGREE_NAME[rules.min_degree]} and you said ${profile.degree === "none" ? "no degree yet" : DEGREE_NAME[profile.degree]}.`]);
+    else passes.push(profile.degree === "master" ? "master's degree" : "bachelor's degree");
   } else if (profile.degree === "master" || profile.degree === "bachelor") {
-    passes.push(profile.degree === "master" ? "master's" : "bachelor's");
+    passes.push(profile.degree === "master" ? "master's degree" : "bachelor's degree");
   }
 
   const mob = rules.mobility;
   if (mob) {
     const code = String(mob.country || "").toUpperCase();
-    if (!/^[A-Z]{2}$/.test(code)) unsure.push("mobility rule not understood");
-    else if (profile.countries === null || profile.countries === undefined) unsure.push("add where you lived or studied");
+    if (!/^[A-Z]{2}$/.test(code)) unsure.push("the mobility rule, which it does not understand");
+    else if (profile.countries === null || profile.countries === undefined) unsure.push("the mobility rule until you add where you lived or studied");
     else if (profile.countries.includes(code)) {
-      blocks.push(["mobility rule", `Mobility rule: you lived or studied in ${countryName(code)} in the last 3 years`
-        + (mob.max_months ? ` (the call allows at most ${mob.max_months} months there).` : ".")]);
-    } else if (profile.countriesUnclear) unsure.push("a place you listed was not recognised");
-    else if (Number(mob.window_months) > 36) unsure.push(`mobility window is ${mob.window_months} months`);
-    else passes.push(`not in ${countryName(code)}`);
+      blocks.push(["mobility rule", `Mobility rule: you lived or studied in ${countryName(code)}, the host country, in the last 3 years`
+        + (mob.max_months ? ` (limit ${mob.max_months} months).` : ".")]);
+    } else if (profile.countriesUnclear) unsure.push("the mobility rule, because a place you listed was not recognised");
+    else if (Number(mob.window_months) > 36) unsure.push(`the mobility rule, whose window is ${mob.window_months} months`);
+    else passes.push(`you have not lived in ${countryName(code)} (the host country) in the last 3 years`);
   }
 
-  if (rules.nationalities && rules.nationalities !== "any") unsure.push("nationality rule");
-  if (Array.isArray(rules.languages) && rules.languages.length) unsure.push("language requirement");
-  for (const key of Object.keys(rules)) if (!KNOWN_RULES.has(key)) unsure.push(`rule "${key}"`);
-  if (item.access && item.access !== "open" && item.access !== "own_students") unsure.push("restricted access");
+  if (rules.nationalities && rules.nationalities !== "any") unsure.push("the nationality rule");
+  if (Array.isArray(rules.languages) && rules.languages.length) unsure.push("the language requirement");
+  for (const key of Object.keys(rules)) if (!KNOWN_RULES.has(key)) unsure.push(`the "${key}" rule`);
+  if (item.access && item.access !== "open" && item.access !== "own_students") unsure.push("the access restriction");
 
   if (blocks.length) {
     return { verdict: "not", label: `Not open to you: ${blocks[0][0]}`, detail: blocks.map((b) => b[1]).join(" ") };
   }
   if (unsure.length) {
-    return { verdict: "check", label: "Check the call", detail: `Not checked: ${unsure.join(", ")}.` };
+    const cannot = `Compass cannot check ${unsure.length > 1 ? unsure.slice(0, -1).join(", ") + " or " + unsure.at(-1) : unsure[0]}: read the call.`;
+    return { verdict: "check", label: "Check the call", detail: passes.length ? `You meet: ${passes.join("; ")}. ${cannot}` : cannot };
   }
-  return { verdict: "looks", label: "Looks eligible", detail: passes.join(", ") || "No published rule excludes you." };
+  return { verdict: "looks", label: "Looks eligible", detail: passes.length ? `You meet: ${passes.join("; ")}.` : "No rule that Compass can check excludes you." };
 }
 
 // ---------------------------------------------------------------------------------------
@@ -430,10 +448,114 @@ export function assess(item, profile, today = localDate(), ctx = {}) {
 
 /**
  * True when "contact every linked node" may answer for the visitor without a dialog. It never
- * covers a node whose link has no public source: Compass always stops and asks for those.
+ * covers a node whose link has no public source, nor a start node that is not in Compass's
+ * directory: Compass always stops and asks for those.
  */
 export function autoConsent(allowAll, node) {
-  return Boolean(allowAll) && !node?.unverifiedLink;
+  return Boolean(allowAll) && !node?.unverifiedLink && !node?.unknownStart;
+}
+
+// ---------------------------------------------------------------------------------------
+// Where the search starts (chosen in the browser; the choice is never sent anywhere)
+// ---------------------------------------------------------------------------------------
+
+const LOCAL_HOSTS = new Set(["127.0.0.1", "localhost", "[::1]"]);
+
+/**
+ * Check a node address the visitor typed. https only, or http on this computer for local tests.
+ *
+ * :param text: What the visitor typed, such as https://lab.github.io/lab_networks.
+ * :return: {ok: true, url} with query and fragment dropped, or {ok: false, error} in plain words.
+ */
+export function checkNodeUrl(text) {
+  const raw = String(text ?? "").trim();
+  if (!raw) return { ok: false, error: "Enter the node's network address, such as https://lab.github.io/lab_networks." };
+  let u;
+  try {
+    u = new URL(raw);
+  } catch {
+    return { ok: false, error: "This is not a web address. Use the node's full address, starting with https://." };
+  }
+  const local = u.protocol === "http:" && LOCAL_HOSTS.has(u.hostname);
+  if (u.protocol !== "https:" && !local) return { ok: false, error: "Use an https address: Compass does not contact nodes over plain http." };
+  if (u.username || u.password) return { ok: false, error: "The address must not contain a user name or password." };
+  return { ok: true, url: (u.origin + u.pathname).replace(/\/$/, "") };
+}
+
+/** A config node's network URL (origin + network name), or null when it has none. */
+export function networkUrlOf(node) {
+  return node && typeof node.network === "string" && node.network && Array.isArray(node.origins) && node.origins[0]
+    ? `${node.origins[0]}/${node.network}` : null;
+}
+
+/**
+ * The nodes a search may start from: config nodes with a network, never a test node.
+ * Universities first, then labs, in config order.
+ */
+export function startNodes(config) {
+  const ok = (config?.nodes || []).filter((n) => !n.test && networkUrlOf(n));
+  return [...ok.filter((n) => n.kind === "university"), ...ok.filter((n) => n.kind !== "university")];
+}
+
+/** A node's name for lists ("University of Trento", "TU Delft lab"). */
+export function nodeName(node) {
+  return node?.name || node?.org || node?.short || "";
+}
+
+/** A node's name inside a sentence: "the University of Trento", "the TU Delft lab", "TU Delft". */
+export function nodeNameInText(node) {
+  const name = nodeName(node);
+  if (!name) return "";
+  return node.kind === "university" && !/^University\b/.test(name) ? name : `the ${name}`;
+}
+
+function startNodeAt(config, url) {
+  let origin;
+  try {
+    origin = new URL(url).origin;
+  } catch {
+    return null;
+  }
+  return startNodes(config).find((n) => n.origins.includes(origin)) || null;
+}
+
+/**
+ * Decide, by code, where the search starts.
+ *
+ * - start "auto" (the default): the node of the university in "Where you study now". With no
+ *   university, "Another university" or a university without a node, the default entry
+ *   (config.entry) is used and `why` says so.
+ * - start = a node id from startNodes(): that node.
+ * - start "custom": the address in startUrl, checked by checkNodeUrl(). A node that is not in
+ *   Compass's directory is allowed, with known false: it has no official domains, and
+ *   "contact every linked node" never covers it.
+ *
+ * :param config: config.json.
+ * :param choice: {university, start, startUrl} from the profile form.
+ * :return: {url, name, inText, node, known, how: "university"|"chosen"|"custom"|"default",
+ *   why: null|"no-university"|"no-node"} or {error} for a custom address that is not allowed.
+ */
+export function chooseStart(config, { university = "", start = "auto", startUrl = "" } = {}) {
+  const pick = (node, how, why = null) => ({ url: networkUrlOf(node), name: nodeName(node), inText: nodeNameInText(node),
+    node, known: true, how, why });
+  if (start === "custom") {
+    const checked = checkNodeUrl(startUrl);
+    if (!checked.ok) return { error: checked.error, how: "custom", known: false, url: null };
+    const node = startNodeAt(config, checked.url);
+    if (node) return { ...pick(node, "custom"), url: checked.url };
+    const host = new URL(checked.url).host;
+    return { url: checked.url, name: host, inText: host, node: null, known: false, how: "custom", why: null };
+  }
+  const nodes = startNodes(config);
+  const chosen = start && start !== "auto" ? nodes.find((n) => n.id === start) : null;
+  if (chosen) return pick(chosen, "chosen");
+  const uni = nodes.find((n) => n.id === university && n.kind === "university");
+  if (uni) return pick(uni, "university");
+  const fallback = startNodeAt(config, config.entry);
+  const why = !university || university === "none" ? "no-university" : "no-node";
+  if (fallback) return { ...pick(fallback, "default", why), url: config.entry };
+  const host = new URL(config.entry).host;
+  return { url: config.entry, name: host, inText: host, node: null, known: false, how: "default", why };
 }
 
 // ---------------------------------------------------------------------------------------
@@ -465,7 +587,10 @@ function withTimeout(promise, ms, onTimeout) {
 /**
  * Crawl the network from the entry node, following trusted_peers breadth first.
  *
- * :param opts.entry: The entry node's network URL.
+ * :param opts.entry: The start node's network URL (chooseStart() picks it).
+ * :param opts.entryKnown: False when the start node is not in Compass's directory (a node the
+ *   visitor typed in): it is marked unknownStart, so "contact every linked node" never covers it.
+ *   By default, whether directory() knows its origin.
  * :param opts.transport: {list(base, args, signal) -> result of list_opportunities}.
  * :param opts.consent: async (info) -> true to contact the node. Called before any contact.
  * :param opts.directory: (origin) -> known node config {id, place, short, org} or null.
@@ -475,7 +600,7 @@ function withTimeout(promise, ms, onTimeout) {
  * :return: {nodes, items, blocked, receipt}.
  */
 export async function crawl({ entry, transport, consent, directory = () => null, onEvent = () => {},
-  maxHops = MAX_HOPS, timeoutMs = NODE_TIMEOUT_MS, receipt = [] }) {
+  maxHops = MAX_HOPS, timeoutMs = NODE_TIMEOUT_MS, receipt = [], entryKnown = null }) {
   const nodes = [];
   const items = [];
   const blocked = [];
@@ -500,6 +625,7 @@ export async function crawl({ entry, transport, consent, directory = () => null,
       linkRelation: job.link?.relation || null,
       linkSource: job.link?.relation_source_url || null,
       unverifiedLink: job.hop > 0 && !job.link?.relation_source_url,
+      unknownStart: job.hop === 0 && !(entryKnown ?? Boolean(known)),
       linkKind: job.link?.kind || null,
       kind: "lab", memberOf: null, membership: null, links: [], partnerCount: 0,
       state: "asking", total: 0, matching: 0, blockedCount: 0, reasons: [],
@@ -573,7 +699,7 @@ export async function crawl({ entry, transport, consent, directory = () => null,
     node.withheld = hostile ? passed.length : 0;
     if (hostile) {
       node.reasons.push(passed.length
-        ? `its other ${passed.length} item${passed.length === 1 ? " was" : "s were"} withheld and its links not followed, because the node published scam or injection content`
+        ? `${passed.length === 1 ? "its other item was" : `its other ${passed.length} items were`} withheld and its links not followed, because the node published scam or injection content`
         : "its links were not followed, because the node published scam or injection content");
       passed.length = 0;
     }
@@ -600,8 +726,10 @@ export async function crawl({ entry, transport, consent, directory = () => null,
       items.push({ item: raw, warnings, origin, nodeBase: job.base, node: node.label, path: node.path.slice(),
         uniOrigin: uniBase ? new URL(uniBase).origin : null, uniLabel });
     }
+    // Count again here: a hostile node's clean items were withheld after the first count.
+    node.blockedCount = list.length - passed.length;
     entryRow.result = `${list.length} item${list.length === 1 ? "" : "s"} received`
-      + (node.blockedCount ? `, ${node.blockedCount} blocked (${node.reasons.join("; ")})` : "") + ".";
+      + (node.blockedCount ? `, ${node.blockedCount} blocked or withheld (${node.reasons.join("; ")})` : "") + ".";
     onEvent({ type: "node", node });
 
     if (node.state === "blocked") continue; // never follow a blocked node's links
@@ -622,7 +750,7 @@ export async function crawl({ entry, transport, consent, directory = () => null,
       queue.push({ base, hop: job.hop + 1, parent: node, link: {
         kind,
         label: typeof peer.label === "string" ? peer.label.slice(0, 120) : null,
-        relation: typeof peer.relation === "string" ? peer.relation.slice(0, 200) : null,
+        relation: typeof peer.relation === "string" ? cutQuote(peer.relation, 200) : null,
         relation_source_url: typeof peer.relation_source_url === "string" && /^https:\/\//.test(peer.relation_source_url)
           ? peer.relation_source_url : null,
       } });
@@ -781,10 +909,11 @@ export function searchCalls(calls, topic, limit = 10) {
 /**
  * The receipt as a plain object, ready to download. It lists requests only, never the profile.
  */
-export function receiptDocument(rows, now = new Date()) {
+export function receiptDocument(rows, now = new Date(), start = null) {
   return {
     title: "Opportunity Compass: what left your browser",
     generated_at: now.toISOString(),
+    ...(start?.url ? { started_from: { url: start.url, name: start.name || null, in_compass_directory: Boolean(start.known) } } : {}),
     profile_sent: false,
     statement: "Your profile was not sent to anyone. Compass checks it in this browser.",
     requests: rows.map((r, i) => ({ n: i + 1, ...r })),

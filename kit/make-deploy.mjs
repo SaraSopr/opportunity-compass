@@ -12,7 +12,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { execFileSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { crawl, publicCall, localDate, parseTopics, matchesTopic } from "../compass/js/core.js";
+import { crawl, publicCall, localDate, parseTopics, matchesTopic, startNodes, chooseStart } from "../compass/js/core.js";
 import { fileTransport, directoryFrom } from "../compass/tools/file-transport.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -96,6 +96,18 @@ config.nodes = config.nodes
   .filter((n) => Object.keys(LIVE).includes(n.id))
   .map((n) => ({ ...n, origins: [LIVE[n.id]] }));
 config.maxHops = 3;
+// "Start from" offers live nodes with a network only; the default entry must be one of them,
+// and the malicious test node never is.
+const starts = startNodes(config).map((n) => n.id);
+if (starts.includes("rogue") || !config.nodes.find((n) => n.id === "rogue")?.test) {
+  console.error("ERROR: the test node must be marked test and never offered as a start.");
+  process.exit(1);
+}
+if (!chooseStart(config, { university: "" }).known) {
+  console.error(`ERROR: the default entry ${config.entry} is not a live node in config.json.`);
+  process.exit(1);
+}
+console.log(`Start from: ${starts.join(", ")} (default ${config.entry})`);
 writeFileSync(join(out, "config.json"), JSON.stringify(config, null, 2) + "\n");
 
 const hocon = join(out, "opportunity_compass.hocon");
@@ -120,10 +132,11 @@ for (const [key, place] of Object.entries(positions)) {
 }
 writeFileSync(posFile, JSON.stringify(positions, null, 2) + "\n");
 
-// "Where you study now": only universities that have a published node, plus the generic answers.
+// "Where you study now": TU Delft stays (its students get the "no node yet" note and can start
+// from the Delft lab); QMUL goes, because nothing from London is published.
 const indexFile = join(out, "index.html");
 let html = readFileSync(indexFile, "utf8");
-for (const [id, label] of [["tudelft", "TU Delft"], ["qmuluni", "Queen Mary University of London"]]) {
+for (const [id, label] of [["qmuluni", "Queen Mary University of London"]]) {
   if (!LIVE[id]) html = html.replace(`          <option value="${id}">${label}</option>\n`, "");
 }
 writeFileSync(indexFile, html);
@@ -163,8 +176,8 @@ for (const day of ["2027-01-11", "2027-02-01"]) {
 // Compass's own README describes the local setup; the live site gets a short one.
 writeFileSync(join(out, "README.md"), `# Opportunity Compass (live demo)
 
-Unofficial demo for the Open Agentic Web Challenge. Compass starts at the University of Trento node, follows the
-links each lab publishes (${Object.values(LIVE).map(repoOf).join(", ")}), checks every call by code and links
+Unofficial demo for the Open Agentic Web Challenge. Compass starts at the node of the visitor's university, or at
+a node they pick (the University of Trento node when their university has no node yet), follows the links each lab publishes (${Object.values(LIVE).map(repoOf).join(", ")}), checks every call by code and links
 each result to its public call. The nodes are unofficial and built from public pages.
 
 Agent network: [opportunity_compass.network.json](opportunity_compass.network.json), [agent-manifest.json](agent-manifest.json).

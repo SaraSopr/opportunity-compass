@@ -7,7 +7,9 @@ import { join } from "node:path";
 import {
   crawl, lintItem, checkItem, assess, buildRows, parseTopics, daysLeft, publicCall, receiptDocument, CRAWL_REQUEST, searchCalls,
   autoConsent, MAX_HOPS, SAME_ID_WARNING, SCAM_CODES, DIFFERENT_COPY_WARNING, verifiedAge,
+  chooseStart, checkNodeUrl, startNodes, networkUrlOf,
 } from "../js/core.js";
+import { cutQuote } from "../js/core.js";
 import { parseCountries } from "../js/countries.js";
 import { fileTransport, directoryFrom, ROOT } from "../tools/file-transport.mjs";
 
@@ -272,7 +274,8 @@ test("eligibility: Italy-resident master's student without a PhD", async () => {
   }
   // Never "eligible" without "Looks".
   for (const r of rows.matching) assert.ok(!/eligible/i.test(r.assessment.label) || r.assessment.label === "Looks eligible");
-  assert.equal(verdict.DC15.detail, "No PhD, master's, not in the UK");
+  assert.equal(verdict.DC15.detail, "You meet: no PhD; master's degree; you have not lived in the UK (the host country) in the last 3 years.");
+  assert.match(verdict.DC13.detail, /^Mobility rule: you lived or studied in Italy, the host country, in the last 3 years \(limit \d+ months\)\.$/);
 });
 
 test("eligibility: PhD holders, degree rule, unknown answers and unrecognised places", () => {
@@ -286,6 +289,21 @@ test("eligibility: PhD holders, degree rule, unknown answers and unrecognised pl
   assert.equal(assess({ ...item, eligibility: { ...item.eligibility, languages: ["Dutch"] } }, ITALY, TODAY).label, "Check the call");
   assert.equal(assess({ ...item, deadline: "2026-11-01T00:00:00Z" }, ITALY, TODAY).label, "Not open to you: deadline passed");
   assert.equal(assess(item, ITALY, TODAY).label, "Looks eligible");
+  const nat = assess({ ...item, eligibility: { ...item.eligibility, nationalities: ["FR"] } }, ITALY, TODAY);
+  assert.equal(nat.label, "Check the call");
+  assert.equal(nat.detail, "You meet: no PhD; master's degree; you have not lived in the Netherlands (the host country) in the last 3 years. Compass cannot check the nationality rule: read the call.");
+  assert.equal(assess({ ...item, eligibility: { nationalities: ["FR"] } }, ITALY, TODAY).detail, "You meet: master's degree. Compass cannot check the nationality rule: read the call.");
+  assert.ok(!/Not checked/.test(nat.detail));
+});
+
+test("quote cut at a boundary, at most 200 characters, ellipsis only when cut", () => {
+  assert.equal(cutQuote("Short quote."), "Short quote.");
+  const long = "Trento lists this lab as a partner in the public project page and describes the work they share in great detail across many words ".repeat(3);
+  const cut = cutQuote(long, 200);
+  assert.ok(cut.length <= 200 && cut.endsWith("…"));
+  assert.ok(/\w…$/.test(cut) && long.includes(cut.slice(0, -1)) && /\s/.test(long[cut.length - 1]), "ends on a whole word");
+  const two = "A".repeat(0) + "The first sentence is a fairly long one that fills well over half of the room we have for the quote, so a cut falls after it. And the second sentence runs on and on past the limit of two hundred characters in total."; 
+  assert.equal(cutQuote(two, 200), "The first sentence is a fairly long one that fills well over half of the room we have for the quote, so a cut falls after it.…");
 });
 
 test("topic matching in code: any topic, all its words", async () => {
@@ -571,4 +589,121 @@ test("each call says how long ago it was checked against its page", () => {
   assert.equal(verifiedAge("2026-11-27", "2026-12-05").stale, false);
   assert.equal(verifiedAge("2026-11-27", "2027-01-15").stale, true);
   assert.equal(verifiedAge("not a date"), null);
+});
+
+// ---------------- where the search starts: chosen in the browser ----------------
+
+/** config.json as kit/make-deploy.mjs writes it: only the live nodes, on their live origins. */
+const LIVE_IDS = { unitn: "https://oc-unitn-node.github.io", trento: "https://oc-trento-node.github.io",
+  delft: "https://oc-delft-node.github.io", rogue: "https://oc-rogue-test.github.io" };
+const liveConfig = {
+  ...config, entry: "https://oc-unitn-node.github.io/unitn_networks",
+  nodes: config.nodes.filter((n) => LIVE_IDS[n.id]).map((n) => ({ ...n, origins: [LIVE_IDS[n.id]] })),
+};
+
+test("the start node follows the university in the profile", () => {
+  const unitn = chooseStart(config, { university: "unitn" });
+  assert.equal(unitn.url, "http://127.0.0.1:8081/unitn_networks");
+  assert.equal(unitn.how, "university");
+  assert.equal(unitn.known, true);
+  assert.equal(unitn.inText, "the University of Trento");
+  const delft = chooseStart(config, { university: "tudelft" });
+  assert.equal(delft.url, "http://127.0.0.1:8082/tudelft_networks", "TU Delft has a university node locally");
+  assert.equal(delft.inText, "TU Delft");
+  assert.equal(chooseStart(liveConfig, { university: "unitn" }).url, "https://oc-unitn-node.github.io/unitn_networks");
+  // A lab is never taken as "your university", even when its id is given as one.
+  assert.equal(chooseStart(config, { university: "trento" }).how, "default");
+});
+
+test("with no university node the start falls back to the default entry and says why", () => {
+  for (const university of ["other", "unknown-id"]) {
+    const s = chooseStart(config, { university });
+    assert.deepEqual([s.url, s.how, s.why], [config.entry, "default", "no-node"], university);
+  }
+  for (const university of ["", "none"]) assert.equal(chooseStart(config, { university }).why, "no-university");
+  // On the live site TU Delft has only a lab node: a TU Delft student starts at the default entry...
+  const live = chooseStart(liveConfig, { university: "tudelft" });
+  assert.deepEqual([live.url, live.how, live.why, live.name], [liveConfig.entry, "default", "no-node", "University of Trento"]);
+  // ...and can pick the Delft lab directly in "Start from".
+  const lab = chooseStart(liveConfig, { university: "tudelft", start: "delft" });
+  assert.deepEqual([lab.url, lab.how, lab.known], ["https://oc-delft-node.github.io/delft_networks", "chosen", true]);
+  // A saved choice of a node that is no longer offered goes back to the profile's university.
+  assert.equal(chooseStart(liveConfig, { university: "unitn", start: "qmul" }).how, "university");
+});
+
+test("'Start from' lists live universities and labs, never the malicious test node", () => {
+  assert.deepEqual(startNodes(liveConfig).map((n) => n.id), ["unitn", "trento", "delft"]);
+  assert.ok(!startNodes(config).some((n) => n.id === "rogue"));
+  assert.equal(startNodes(config)[0].kind, "university", "universities first");
+  for (const n of startNodes(config)) assert.match(networkUrlOf(n), /^http:\/\/127\.0\.0\.1:\d+\/[a-z]+_networks$/);
+  assert.equal(chooseStart(liveConfig, { start: "rogue" }).how, "default", "the test node cannot be chosen by id");
+  const deploy = readFileSync(join(ROOT, "kit", "make-deploy.mjs"), "utf8");
+  assert.match(deploy, /startNodes\(config\)/, "make-deploy checks the start list");
+});
+
+test("a custom start node: https only (or http on this computer), no credentials", () => {
+  const ok = ["https://lab.github.io/lab_networks", "https://lab.github.io/lab_networks/?x=1#y", "http://127.0.0.1:8092/delft_networks",
+    "http://localhost:8091/trento_networks", "http://[::1]:8094/rogue_networks", "  https://lab.example.org/a_networks  "];
+  for (const url of ok) assert.equal(checkNodeUrl(url).ok, true, url);
+  assert.equal(checkNodeUrl("https://lab.github.io/lab_networks/?x=1#y").url, "https://lab.github.io/lab_networks");
+  const bad = ["", "lab.github.io/lab_networks", "http://lab.github.io/lab_networks", "http://192.168.1.4/x_networks",
+    "ftp://lab.org/x", "javascript:alert(1)", "https://user:pw@lab.org/x_networks", "data:text/html,hi"];
+  for (const url of bad) {
+    const r = checkNodeUrl(url);
+    assert.equal(r.ok, false, url);
+    assert.ok(r.error.length > 10, url);
+  }
+  const unknown = chooseStart(config, { university: "unitn", start: "custom", startUrl: "https://newlab.github.io/newlab_networks" });
+  assert.deepEqual([unknown.url, unknown.known, unknown.how, unknown.name], ["https://newlab.github.io/newlab_networks", false, "custom", "newlab.github.io"]);
+  const knownTyped = chooseStart(config, { start: "custom", startUrl: "http://127.0.0.1:8092/delft_networks" });
+  assert.deepEqual([knownTyped.known, knownTyped.name], [true, "TU Delft lab"]);
+  // The test node is in the directory for the map, but typing it in does not make it a known start.
+  assert.equal(chooseStart(config, { start: "custom", startUrl: "http://[::1]:8094/rogue_networks" }).known, false);
+  const invalid = chooseStart(config, { start: "custom", startUrl: "http://lab.org/x" });
+  assert.equal(invalid.url, null);
+  assert.match(invalid.error, /https/);
+});
+
+test("the crawl starts at the chosen node", async () => {
+  const { result, asked } = await run({ entry: chooseStart(config, { start: "delft" }).url, maxHops: 1 });
+  assert.equal(asked[0], "http://127.0.0.1:8092");
+  assert.deepEqual([result.nodes[0].label, result.nodes[0].hop, result.nodes[0].unknownStart], ["Delft", 0, false]);
+  assert.equal(result.nodes[1].path[0], "Delft");
+});
+
+test("an unknown start node is never covered by 'contact every linked node' and gets no official domains", async () => {
+  const N = "https://newlab.github.io";
+  const item = { id: "N1", title: "PhD", type: "phd", access: "open", source_url: "https://newlab.github.io/n1",
+    last_verified: "2026-11-27", deadline: null, application_fee: { amount: 20, currency: "EUR" } };
+  const transport = fileTransport({ [N]: mockNode({ id: "newlab", items: [item, { ...item, id: "N2", application_fee: undefined }], links: [["http://127.0.0.1:8092", "peer"]] }) });
+  const start = chooseStart(config, { start: "custom", startUrl: `${N}/newlab_networks` });
+  const seen = [];
+  const result = await crawl({ entry: start.url, entryKnown: start.known, transport, directory, maxHops: 1,
+    consent: async (info) => { seen.push(info.node); return true; } });
+  const first = result.nodes[0];
+  assert.equal(first.unknownStart, true);
+  assert.equal(autoConsent(true, first), false, "allow-all never covers an unknown start");
+  assert.equal(autoConsent(true, result.nodes[1]), true, "a linked node with a public source can be covered");
+  assert.equal(result.nodes[1].unknownStart, false);
+  assert.deepEqual(result.blocked.map((b) => [b.id, b.codes]), [["N1", ["fee"]]], "no official domains: a declared fee is withheld");
+  // Even if the visitor's own address lands on a node in the directory, entryKnown false keeps it unknown.
+  const typedRogue = await crawl({ entry: "http://[::1]:8094/rogue_networks", entryKnown: false, transport: fileTransport(),
+    directory, maxHops: 0, consent: async () => true });
+  assert.equal(typedRogue.nodes[0].unknownStart, true);
+  // A known start is not marked.
+  const known = await crawl({ entry: config.entry, transport: fileTransport(), directory, maxHops: 0, consent: async () => true });
+  assert.equal(known.nodes[0].unknownStart, false);
+  const app = readFileSync(join(ROOT, "compass", "js", "app.js"), "utf8");
+  assert.match(app, /entry: start\.url,\s*entryKnown: start\.known/, "app.js crawls from the chosen start");
+  assert.match(app, /Compass does not know this node: only its own data vouches for it/);
+  assert.ok(!/entry: this\.config\.entry/.test(app), "app.js no longer always starts at config.entry");
+});
+
+test("the receipt names the start node, and the choice is never in a request", async () => {
+  const start = chooseStart(config, { university: "unitn", start: "trento" });
+  const { result, transport } = await run({ entry: start.url, maxHops: 0 });
+  const doc = receiptDocument(result.receipt, new Date(), start);
+  assert.deepEqual(doc.started_from, { url: "http://127.0.0.1:8091/trento_networks", name: "Trento DISI lab", in_compass_directory: true });
+  assert.ok(!JSON.stringify(transport.calls).includes("unitn"), "the profile's university is not sent");
+  assert.equal(receiptDocument([], new Date()).started_from, undefined);
 });
