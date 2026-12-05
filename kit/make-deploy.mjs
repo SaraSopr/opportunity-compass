@@ -25,7 +25,7 @@ export const LIVE = {
   delft: "https://oc-delft-node.github.io",
   rogue: "https://oc-rogue-test.github.io",
 };
-export const COMPASS = "https://sarasopr.github.io";
+export const COMPASS = "https://opportunity-compass.github.io";
 
 /** Local origins used during development, mapped to the live ones. */
 const LOCAL_TO_LIVE = {
@@ -182,4 +182,21 @@ if (stray) {
   console.error(`ERROR: the live Compass still names: ${[...new Set(stray)].join(", ")}`);
   process.exit(1);
 }
+// The old address keeps working: every page of sarasopr.github.io forwards to the same path here.
+const OLD = "https://sarasopr.github.io";
+const oldOut = join(ROOT, "deploy", repoOf(OLD));
+mkdirSync(oldOut, { recursive: true });
+const forward = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Opportunity Compass has moved</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${COMPASS}/">
+<script>location.replace("${COMPASS}" + location.pathname + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=${COMPASS}/">
+</head><body><p>Opportunity Compass has moved to <a href="${COMPASS}/">${COMPASS.replace("https://", "")}</a>.</p></body></html>
+`;
+writeFileSync(join(oldOut, "index.html"), forward);
+writeFileSync(join(oldOut, "404.html"), forward);
+writeFileSync(join(oldOut, ".nojekyll"), "");
+
 console.log(`\nDone. ${Object.keys(LIVE).length + 1} sites in deploy/: ${[...Object.values(LIVE), COMPASS].map(repoOf).join(", ")}`);

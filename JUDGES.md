@@ -6,7 +6,7 @@ The calls are real and so are their deadlines. Many of them closed on 31 Decembe
 
 ## 1. Search (1 minute, no key needed)
 
-1. Open https://sarasopr.github.io.
+1. Open https://opportunity-compass.github.io.
 2. Leave the default profile or change it, then press **Search the network**.
 3. Compass asks before it contacts each new node. Each consent card names the origin, the node that referred you to it, and the exact request that will be sent (an action name and a page size, nothing from your profile). Press Allow, or Decline to see what happens: a declined node is not contacted, and a node that does not answer in 8 seconds shows as "didn't respond".
 

@@ -14,7 +14,7 @@ The idea here is that each university or lab publishes a node: a human-readable 
 
 | Site | What it is |
 | --- | --- |
-| https://sarasopr.github.io | Opportunity Compass (start here) |
+| https://opportunity-compass.github.io | Opportunity Compass (start here) |
 | https://oc-unitn-node.github.io | University of Trento node (unofficial) |
 | https://oc-trento-node.github.io | Trento DISI networks lab node (unofficial) |
 | https://oc-delft-node.github.io | TU Delft lab node (unofficial) |
@@ -24,7 +24,7 @@ The rogue node is fake. Do not apply to anything on it.
 
 ## 60-second tour
 
-1. Open https://sarasopr.github.io and press **Search the network**.
+1. Open https://opportunity-compass.github.io and press **Search the network**.
 2. Compass shows a consent card before it contacts each new node. It names the origin, the node that referred you to it, and the exact request. Allow them.
 3. A map lights up stop by stop as each node answers: UniTrento, the Trento lab, then the Delft lab.
 4. A table lists the calls on your topic, sorted by deadline, each with a route, a verdict and a link to the call's public page.
