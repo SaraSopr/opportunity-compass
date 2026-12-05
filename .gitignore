@@ -1,0 +1,10 @@
+# Built by kit/make-local.mjs and kit/make-deploy.mjs
+nodes/
+nodes-local/
+local-data/
+deploy/
+deploy-data/
+# Link to a local clone of cognizant-ai-labs/agentic-web
+agentic-web
+node_modules/
+.DS_Store
