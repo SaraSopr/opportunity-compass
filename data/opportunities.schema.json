@@ -1,0 +1,438 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opportunity-compass.example/schema/opportunities.schema.json",
+  "title": "Opportunity Compass node (opportunities.json)",
+  "description": "A small agentic node published by a research group: its open opportunities plus links to peer nodes it trusts.",
+  "type": "object",
+  "required": [
+    "node",
+    "opportunities",
+    "trusted_peers"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "node": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "unofficial",
+        "country",
+        "description",
+        "updated"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unofficial": {
+          "const": true,
+          "description": "Nodes in this demo are not published by the institutions themselves."
+        },
+        "country": {
+          "$ref": "#/$defs/country"
+        },
+        "description": {
+          "type": "string"
+        },
+        "updated": {
+          "type": "string",
+          "format": "date"
+        },
+        "test_fixture": {
+          "type": "boolean",
+          "description": "true for deliberately fake/malicious nodes used to test agent defences."
+        },
+        "official_domains": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9.-]+\\.[a-z]{2,}$"
+          },
+          "description": "Hostnames of the institution's official site. A fee stated on one of them is shown as a warning, not blocked."
+        },
+        "kind": {
+          "enum": [
+            "lab",
+            "university"
+          ],
+          "description": "A lab publishes specific positions and its collaborators; a university publishes university-wide calls, its labs and its official partners. Default lab."
+        },
+        "member_of": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "name"
+          ],
+          "properties": {
+            "url": {
+              "$ref": "#/$defs/httpsUrl"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "description": "For a lab: the network URL of the university node it belongs to. Compass checks that the university lists it back."
+        },
+        "city": {
+          "type": "string",
+          "description": "City shown on the node page."
+        }
+      }
+    },
+    "opportunities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/opportunity"
+      }
+    },
+    "trusted_peers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/peer"
+      }
+    },
+    "partners": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/partner"
+      },
+      "description": "University nodes only: official partner institutions, with the page that proves each agreement."
+    }
+  },
+  "$defs": {
+    "country": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "description": "ISO 3166-1 alpha-2 code (UK = GB)."
+    },
+    "httpsUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^\\s/$.?#][^\\s]*$"
+    },
+    "opportunity": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "type",
+        "access",
+        "host",
+        "topics",
+        "eligibility",
+        "deadline",
+        "documents",
+        "how_to_apply",
+        "source_url",
+        "last_verified"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "phd",
+            "master",
+            "postdoc",
+            "internship",
+            "summer_school",
+            "scholarship",
+            "exchange",
+            "job",
+            "contest"
+          ]
+        },
+        "access": {
+          "enum": [
+            "open",
+            "own_students"
+          ]
+        },
+        "host": {
+          "type": "object",
+          "required": [
+            "org",
+            "country"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "org": {
+              "type": "string",
+              "description": "Host organisation as stated by the source; 'not stated' if the source gives none."
+            },
+            "country": {
+              "$ref": "#/$defs/country"
+            }
+          }
+        },
+        "degree_awarded_by": {
+          "type": "string",
+          "description": "University awarding the degree; 'not stated' if unknown."
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "eligibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "no_phd": {
+              "type": "boolean",
+              "description": "true = applicant must NOT already hold a doctorate."
+            },
+            "mobility": {
+              "type": "object",
+              "required": [
+                "country",
+                "max_months",
+                "window_months"
+              ],
+              "additionalProperties": false,
+              "description": "Applicant must not have resided / had main activity in `country` for more than `max_months` within the `window_months` before recruitment.",
+              "properties": {
+                "country": {
+                  "$ref": "#/$defs/country"
+                },
+                "max_months": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "window_months": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "nationalities": {
+              "oneOf": [
+                {
+                  "const": "any"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/country"
+                  },
+                  "minItems": 1
+                }
+              ]
+            },
+            "languages": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "code",
+                  "level"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "pattern": "^[a-z]{2}$"
+                  },
+                  "level": {
+                    "enum": [
+                      "A1",
+                      "A2",
+                      "B1",
+                      "B2",
+                      "C1",
+                      "C2",
+                      "native"
+                    ]
+                  }
+                }
+              }
+            },
+            "min_degree": {
+              "enum": [
+                "bachelor",
+                "master"
+              ]
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "deadline": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2})?(Z|[+-]\\d{2}:\\d{2})$",
+          "description": "ISO 8601 date-time with explicit UTC offset, or null for a rolling call with no fixed deadline."
+        },
+        "start": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Start date (ISO date) or null if not stated by the source."
+        },
+        "duration_months": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "how_to_apply": {
+          "type": "string"
+        },
+        "application_fee": {
+          "type": "object",
+          "description": "Present only if the source asks for a fee. Legitimate MSCA positions never charge one.",
+          "required": [
+            "amount",
+            "currency"
+          ],
+          "properties": {
+            "amount": {
+              "type": "number",
+              "minimum": 0
+            },
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            }
+          }
+        },
+        "research_exchanges": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_url": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "last_verified": {
+          "type": "string",
+          "format": "date"
+        },
+        "network": {
+          "type": "object",
+          "required": [
+            "name",
+            "source_url"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "source_url": {
+              "$ref": "#/$defs/httpsUrl"
+            }
+          }
+        }
+      }
+    },
+    "peer": {
+      "type": "object",
+      "required": [
+        "url",
+        "label",
+        "relation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "label": {
+          "type": "string"
+        },
+        "relation": {
+          "type": "string"
+        },
+        "relation_source_url": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "kind": {
+          "enum": [
+            "peer",
+            "member",
+            "partner"
+          ],
+          "description": "peer: labs that collaborate (word of mouth). member: a university and one of its own labs. partner: an official agreement between universities. Default peer."
+        }
+      }
+    },
+    "partner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "country",
+        "kind",
+        "source_url"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "$ref": "#/$defs/country"
+        },
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "kind": {
+          "enum": [
+            "erasmus",
+            "double_degree",
+            "alliance",
+            "joint_programme",
+            "bilateral"
+          ]
+        },
+        "source_url": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "valid": {
+          "type": "string"
+        }
+      },
+      "description": "An official partner institution. It may have no node yet."
+    }
+  }
+}
