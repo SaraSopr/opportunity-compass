@@ -19,13 +19,13 @@ The calls are real and so are their deadlines. Many of them closed on 31 Decembe
 - **How well the checks work.** The footer links a page with the texts AI review agents wrote to break the checks and what the code does with each, including a round written after the last rule change.
 - **Receipt.** Open the receipt: it lists every request that left the browser, with the origin, the exact text, your consent decision and the result. It can be downloaded as JSON.
 
-- **Another team's site.** The chip "Deadline Desk, another team's site" asks Deadline Desk (contests and hackathons) through its public network, after a consent card, with no search needed first.
+- **Another team's site.** The chip "Data-science challenges I can still enter?" asks Deadline Desk (contests and hackathons) through its public network, after a consent card, with no search needed first. The answer takes one to three minutes, because Deadline Desk's own agent runs on your model in your browser.
 
 ## 3. Agent to agent (2 minutes, needs a model key)
 
 1. Open **Model and key** and either press **Connect with Otari** or paste a key. Use a key with a low spending limit.
 2. In the model menu above the chat, pick **Qwen3 32B** (the tested, recommended model).
-3. Click the chip **"Trento lab: do your partner labs have PhD positions on satellite networks?"**.
+3. Click the chip **"PhD positions on satellite networks in labs that work with Trento?"**. You do not name a site: the assistant picks the Trento lab, and the Trento lab asks Delft.
 4. A consent card asks to contact the Trento lab's agent. Allow it. That agent can then ask the labs it trusts, and a second consent card appears for Delft. Allow it.
 5. Read the answer, then open the receipt: each hop and each question sent to the model provider is listed. Compass declines any host that was not part of your latest search and any request that looks like it holds an email address or phone number.
 
