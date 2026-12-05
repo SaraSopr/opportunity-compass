@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "hkustgz_networks",
+      "front_man": "hkustgz_networks_node",
+      "aliases": [
+        "hkustgz_networks",
+        "hkustgz_networks_node"
+      ],
+      "url": "hkustgz_networks"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

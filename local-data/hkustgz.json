@@ -1,0 +1,57 @@
+{
+  "node": {
+    "id": "hkustgz",
+    "name": "HKUST (Guangzhou) – IoT Thrust opportunities (unofficial)",
+    "unofficial": true,
+    "country": "CN",
+    "description": "Unofficial demo node listing opportunities at HKUST (Guangzhou), whose researchers co-authored with the QMUL Networks group. Data copied from public pages; always check the source_url.",
+    "updated": "2026-11-27",
+    "official_domains": [
+      "hkust-gz.edu.cn"
+    ],
+    "city": "Guangzhou"
+  },
+  "opportunities": [
+    {
+      "id": "HKUSTGZ-PHD-IOT-FALL-2027",
+      "title": "PhD in Internet of Things (HKUST(GZ) Information Hub), Fall 2027 intake, with Postgraduate Studentship",
+      "description": "Research PhD whose listed areas include networking, communications, edge AI and distributed systems, and security and privacy-enhancing technologies. It is relevant because HKUST(GZ) authors co-wrote NSDI'24, INFOCOM'24 and USENIX Security'24 papers on IPFS with QMUL's Ignacio Castro.",
+      "type": "phd",
+      "access": "open",
+      "host": {
+        "org": "The Hong Kong University of Science and Technology (Guangzhou)",
+        "country": "CN"
+      },
+      "degree_awarded_by": "not stated",
+      "topics": [
+        "networking and communications",
+        "edge AI and distributed systems",
+        "security and privacy-enhancing technologies",
+        "AI/ML in IoT",
+        "sensing and embedded systems"
+      ],
+      "eligibility": {
+        "nationalities": "any",
+        "languages": [],
+        "notes": "The deadline shown is for international applicants; Chinese applicants have until 15 Jul 2027, 23:59 GMT+8. Offers are made on a rolling basis from Aug 2026 to Aug 2027, so apply early. English: TOEFL iBT 80 (tests before 21 Jan 2026) or 4.5 on the new scale; IELTS Academic 6.5 overall with all sub-scores at least 5.5; single sitting, no home edition. Exempt if your first language is English or your bachelor's was taught in English. Funding: the Postgraduate Studentship (PGS) pays CNY 15,000/month for up to 4 years for full-time PhD students. Tuition with PGS is CNY 60,000 per academic year; self-financed PhD tuition is CNY 150,000 per year. There is a non-refundable CNY 150 fee per MPhil/PhD programme applied to. Minimum degree and programme length are not stated in the sources opened."
+      },
+      "deadline": "2027-06-15T23:59:00+08:00",
+      "start": "2027-09-01",
+      "documents": [
+        "Online application via the HKUST(GZ) Online Admission System",
+        "Two or more referees (reports due within 14 days of invitation)",
+        "Transcripts plus the institution's grading-system document",
+        "TOEFL or IELTS Academic score (unless exempt)",
+        "CV / personal statement (optional for research programmes)"
+      ],
+      "how_to_apply": "Apply online through the HKUST(GZ) Online Admission System (see https://fytgs.hkust-gz.edu.cn) between 21 Jul 2026 and 15 Jun 2027, 23:59 GMT+8. Programme enquiries: iott@hkust-gz.edu.cn; admissions: pgadmitgz@hkust-gz.edu.cn. Hard copies are requested only after an offer. A Spring 2028 PhD intake opens Jul to Dec 2027.",
+      "application_fee": {
+        "amount": 150,
+        "currency": "CNY"
+      },
+      "source_url": "https://fytgs.hkust-gz.edu.cn/wp-content/uploads/2026/07/Postgraduate-Programs-Information-Hub-2027-28.pdf",
+      "last_verified": "2026-11-27"
+    }
+  ],
+  "trusted_peers": []
+}

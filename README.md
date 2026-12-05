@@ -70,6 +70,8 @@ Every opportunity must have an https `source_url` and a `last_verified` date.
 
 ### The assistant and agent-to-agent calls
 
+Compass also asks one site outside its own network: [Deadline Desk](https://deadline-desk-agent.pages.dev/), another team's challenge site that lists open contests and hackathons. When a visitor asks about those, the assistant asks Deadline Desk's network, after a consent card, and passes on its calls with their links. Compass covers research calls; Deadline Desk covers contests.
+
 Compass's assistant runs on the challenge runtime, in your browser, on your own model key. It answers questions about the calls the code already found. It can ask a lab's own agent, and that agent can ask the labs it trusts. Every hop is a separate consent card naming the origin and the request, and every decision goes into the receipt. Compass also declines by code any host that was not part of your latest search, and any request that looks like it contains an email address or phone number.
 
 The model is chosen in the menu above the chat. Qwen3 32B is the one the author tested and recommends. Qwen3.8 Flash is the challenge default and currently returns intermittent 502 errors. Models are called through Otari (bring your own key).

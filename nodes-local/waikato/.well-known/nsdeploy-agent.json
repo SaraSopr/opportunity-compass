@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "waikato_networks",
+  "front_man": "waikato_networks_node",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

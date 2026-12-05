@@ -19,6 +19,8 @@ The calls are real and so are their deadlines. Many of them closed on 31 Decembe
 - **How well the checks work.** The footer links a page with the texts AI review agents wrote to break the checks and what the code does with each, including a round written after the last rule change.
 - **Receipt.** Open the receipt: it lists every request that left the browser, with the origin, the exact text, your consent decision and the result. It can be downloaded as JSON.
 
+- **Another team's site.** The chip "Deadline Desk, another team's site" asks Deadline Desk (contests and hackathons) through its public network, after a consent card, with no search needed first.
+
 ## 3. Agent to agent (2 minutes, needs a model key)
 
 1. Open **Model and key** and either press **Connect with Otari** or paste a key. Use a key with a low spending limit.

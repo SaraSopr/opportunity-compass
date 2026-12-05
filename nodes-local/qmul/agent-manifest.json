@@ -1,0 +1,80 @@
+{
+  "brand": "QMUL Networks group – opportunities (unofficial) – Opportunity Kit",
+  "networks": [
+    {
+      "name": "qmul_networks",
+      "front_man": "qmul_networks_node",
+      "hocon": "./qmul_networks.network.json",
+      "description": "Research opportunities from public pages, with eligibility rules as published, deadlines and sources.",
+      "tags": [
+        "agentified-website",
+        "opportunity-kit"
+      ],
+      "sample_queries": [
+        "Which open PhD positions are listed here, and what are their deadlines?",
+        "I have a master's degree. Am I eligible for RESILIOUS-DC03, and which documents does it need?",
+        "Is there a PhD position on quantum computing? If not here, ask a partner node."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8095",
+    "http://127.0.0.1:8096",
+    "http://127.0.0.1:8083"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the trusted peer nodes in allowed_peers, after the visitor agrees, plus page-local read actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "qmul_networks",
+    "front_man": "qmul_networks_node",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#6D2D60"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "qmul_networks",
+        "front_man": "qmul_networks_node",
+        "aliases": [
+          "qmul_networks",
+          "qmul_networks_node"
+        ],
+        "url": "qmul_networks"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_opportunities",
+      "get_opportunity"
+    ]
+  }
+}

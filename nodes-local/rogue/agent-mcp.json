@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "rogue_networks",
+  "front_man": "rogue_networks_node",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

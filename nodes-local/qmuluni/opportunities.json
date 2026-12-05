@@ -1,0 +1,219 @@
+{
+  "node": {
+    "id": "qmuluni",
+    "name": "QMUL – university calls (unofficial)",
+    "kind": "university",
+    "unofficial": true,
+    "country": "GB",
+    "city": "London",
+    "description": "Unofficial demo node for Queen Mary University of London: university-wide scholarships, its official partners, and its labs that publish a node. Data copied from public pages; always check the source_url.",
+    "updated": "2026-11-27",
+    "official_domains": [
+      "qmul.ac.uk"
+    ]
+  },
+  "opportunities": [
+    {
+      "id": "QMUL-CSC-PHD-2027",
+      "title": "Queen Mary – China Scholarship Council (CSC) PhD Scholarships, 2027/28 entry (incl. School of Electronic Engineering and Computer Science)",
+      "description": "QMUL-wide joint scheme: Queen Mary covers the full tuition fee and the CSC pays a living stipend (GBP 1,350/month) and one return flight, for 4 years. Participating schools include EECS. The summary says about 60 awards per year; the award details say 'variable'.",
+      "type": "phd",
+      "access": "open",
+      "host": {
+        "org": "Queen Mary University of London (participating schools incl. Electronic Engineering and Computer Science)",
+        "country": "GB"
+      },
+      "degree_awarded_by": "Queen Mary University of London",
+      "topics": [
+        "computer science",
+        "electronic engineering",
+        "networks",
+        "communication systems",
+        "AI"
+      ],
+      "eligibility": {
+        "nationalities": [
+          "CN"
+        ],
+        "languages": [],
+        "notes": "For candidates from China, applying as CSC scholars (CSC rules differ for applicants in China and overseas). The EECS page says 'available only for Chinese candidates' and asks for an MSc (held or expected) in Electronic Engineering, Computer Science or a closely related field; a distinction or first is highly desirable. You must meet the course IELTS requirement, with results still valid at enrolment. September 2027 entry; no deferral. Applicants employed in China may need an employer support letter."
+      },
+      "deadline": "2027-01-27T16:00:00+00:00",
+      "start": null,
+      "duration_months": 48,
+      "documents": [
+        "CV (max 2 pages)",
+        "Cover letter (max 4,500 characters), stating your eligibility on page 1",
+        "Research proposal (max 500 words)",
+        "2 references",
+        "English language certificate (if English is not your first language)",
+        "Other certificates"
+      ],
+      "how_to_apply": "Choose a project or supervisor, then apply to Queen Mary by 27 Jan 2027, 16:00 GMT, identifying yourself as a CSC scholar in the funding section. For EECS, follow https://www.qmul.ac.uk/eecs/phd/how-to-apply/ (EECS page: https://www.qmul.ac.uk/eecs/phd/phd-studentships/csc-phd-studentships-in-electronic-engineering-and-computer-science/). After a Queen Mary offer, apply to the CSC: the portal opens 10 Mar 2027 and closes 31 Mar 2027.",
+      "source_url": "https://www.qmul.ac.uk/scholarships/items/china-scholarship-council-scholarships.html",
+      "last_verified": "2026-11-27"
+    },
+    {
+      "id": "QMUL-GLOBAL-PGT-SCHOLARSHIPS-2027",
+      "title": "Queen Mary Global Excellence / Global Talent / Global Merit Scholarships, postgraduate taught (September 2027 entry)",
+      "description": "Tuition-fee reductions for international (overseas fee status) master's students: Global Excellence GBP 8,000 (first-class degree), Global Talent GBP 6,000 (2:1), Global Merit GBP 5,000 (high 2:2). One application covers all three. Awards are made on a rolling basis and are listed as 'unlimited until April 2027'.",
+      "type": "scholarship",
+      "access": "open",
+      "host": {
+        "org": "Queen Mary University of London",
+        "country": "GB"
+      },
+      "degree_awarded_by": "Queen Mary University of London",
+      "topics": [
+        "master's scholarship",
+        "tuition reduction",
+        "computer science",
+        "electronic engineering"
+      ],
+      "eligibility": {
+        "nationalities": "any",
+        "min_degree": "bachelor",
+        "notes": "Overseas fee status confirmed by QMUL and kept for the whole programme; applicants assessed as Home are excluded regardless of domicile. You need an offer for an eligible full-time PGT master's starting Sept 2027. You may not hold another university scholarship or a full-fee scholarship (partial funding is OK). Excluded: MRes, PG Diploma/Certificate, distance learning, pre-masters and named programmes (e.g. MSc Digital and Technology Solutions Specialist, MSc Economics, MSc Systems Engineering Degree Apprenticeship). EECS MSc programmes are not named but are not on the exclusion list. The award is confirmed when your offer is unconditional firm and you enrol; it cannot be deferred."
+      },
+      "deadline": null,
+      "start": "2027-09-01",
+      "documents": [
+        "Scholarship application form (emailed by QMUL after you receive a master's offer)"
+      ],
+      "how_to_apply": "Apply for an eligible Queen Mary master's and get an offer. QMUL then emails you the scholarship form; one form is considered for Global Excellence, Global Talent and Global Merit. Rolling allocation, 'unlimited until April 2027', so apply early. Pages: Global Talent https://www.qmul.ac.uk/scholarships/items/global-talent-scholarship--postgraduate-taught-september-2027.html ; Global Merit https://www.qmul.ac.uk/scholarships/items/global-merit-scholarship-pgt-2027.html . Contact: globalengagement@qmul.ac.uk.",
+      "source_url": "https://www.qmul.ac.uk/scholarships/items/global-excellence-scholarship--postgraduate-taught-september-2027.html",
+      "last_verified": "2026-11-27"
+    }
+  ],
+  "trusted_peers": [
+    {
+      "url": "http://127.0.0.1:8093/qmul_networks",
+      "label": "QMUL Networks group – opportunities (unofficial)",
+      "kind": "member",
+      "relation": "The Networks Research Group (founded 1987) is listed as a research group of the QMUL School of Electronic Engineering and Computer Science. The QMUL node publishes its positions.",
+      "relation_source_url": "https://www.qmul.ac.uk/eecs/research/research-centres-and-groups/"
+    }
+  ],
+  "partners": [
+    {
+      "name": "Beijing University of Posts and Telecommunications (BUPT)",
+      "city": "Beijing",
+      "country": "CN",
+      "lat": 39.962,
+      "lon": 116.356,
+      "kind": "joint_programme",
+      "source_url": "https://qmul.ac.uk/global/partnerships/jointprogrammes/bupt",
+      "valid": "since 2004 (dual BSc(Eng) degrees: Telecommunications Engineering with Management, e-Commerce Engineering with Law, Internet of Things Engineering)"
+    },
+    {
+      "name": "University of Toronto",
+      "city": "Toronto",
+      "country": "CA",
+      "lat": 43.663,
+      "lon": -79.396,
+      "kind": "bilateral",
+      "source_url": "https://www.qmul.ac.uk/international/global-opportunities/outgoing-students/exchange-programmes/where-can-i-go/destinations-beyond-europe-/index.html",
+      "valid": "2027/28 mobilities (listed for EECS, academic year abroad)"
+    },
+    {
+      "name": "University of Ottawa",
+      "city": "Ottawa",
+      "country": "CA",
+      "lat": 45.423,
+      "lon": -75.683,
+      "kind": "bilateral",
+      "source_url": "https://www.qmul.ac.uk/international/global-opportunities/outgoing-students/exchange-programmes/where-can-i-go/destinations-beyond-europe-/index.html",
+      "valid": "2027/28 mobilities (listed for EECS, academic year abroad)"
+    },
+    {
+      "name": "Columbia University",
+      "city": "New York",
+      "country": "US",
+      "lat": 40.808,
+      "lon": -73.963,
+      "kind": "bilateral",
+      "source_url": "https://www.qmul.ac.uk/international/global-opportunities/outgoing-students/exchange-programmes/where-can-i-go/destinations-beyond-europe-/index.html",
+      "valid": "2027/28 mobilities (listed for EECS, academic year abroad)"
+    },
+    {
+      "name": "Northeastern University",
+      "city": "Boston",
+      "country": "US",
+      "lat": 42.34,
+      "lon": -71.089,
+      "kind": "bilateral",
+      "source_url": "https://www.qmul.ac.uk/international/global-opportunities/outgoing-students/exchange-programmes/where-can-i-go/destinations-beyond-europe-/index.html",
+      "valid": "2027/28 mobilities (listed for EECS, academic year abroad)"
+    },
+    {
+      "name": "University of Colorado Boulder",
+      "city": "Boulder",
+      "country": "US",
+      "lat": 40.008,
+      "lon": -105.266,
+      "kind": "bilateral",
+      "source_url": "https://www.qmul.ac.uk/international/global-opportunities/outgoing-students/exchange-programmes/where-can-i-go/destinations-beyond-europe-/index.html",
+      "valid": "2027/28 mobilities (listed for EECS, academic year abroad)"
+    },
+    {
+      "name": "Tecnológico de Monterrey (Mexico City campus)",
+      "city": "Mexico City",
+      "country": "MX",
+      "lat": 19.283,
+      "lon": -99.136,
+      "kind": "bilateral",
+      "source_url": "https://www.qmul.ac.uk/international/global-opportunities/outgoing-students/exchange-programmes/where-can-i-go/destinations-beyond-europe-/index.html",
+      "valid": "2027/28 mobilities (listed for EECS, academic year abroad)"
+    },
+    {
+      "name": "University of Melbourne",
+      "city": "Melbourne",
+      "country": "AU",
+      "lat": -37.796,
+      "lon": 144.961,
+      "kind": "bilateral",
+      "source_url": "https://www.qmul.ac.uk/international/global-opportunities/outgoing-students/exchange-programmes/where-can-i-go/destinations-beyond-europe-/index.html",
+      "valid": "2027/28 mobilities (listed for EECS, academic year abroad)"
+    },
+    {
+      "name": "University of Sydney",
+      "city": "Sydney",
+      "country": "AU",
+      "lat": -33.889,
+      "lon": 151.187,
+      "kind": "bilateral",
+      "source_url": "https://www.qmul.ac.uk/international/global-opportunities/outgoing-students/exchange-programmes/where-can-i-go/destinations-beyond-europe-/index.html",
+      "valid": "2027/28 mobilities (listed for EECS, academic year abroad)"
+    },
+    {
+      "name": "University of Auckland",
+      "city": "Auckland",
+      "country": "NZ",
+      "lat": -36.852,
+      "lon": 174.769,
+      "kind": "bilateral",
+      "source_url": "https://www.qmul.ac.uk/international/global-opportunities/outgoing-students/exchange-programmes/where-can-i-go/destinations-beyond-europe-/index.html",
+      "valid": "2027/28 mobilities (listed for EECS, academic year abroad)"
+    },
+    {
+      "name": "National Taiwan University",
+      "city": "Taipei",
+      "country": "TW",
+      "lat": 25.017,
+      "lon": 121.54,
+      "kind": "bilateral",
+      "source_url": "https://www.qmul.ac.uk/international/global-opportunities/outgoing-students/exchange-programmes/where-can-i-go/destinations-beyond-europe-/index.html",
+      "valid": "2027/28 mobilities (listed for EECS, academic year abroad)"
+    },
+    {
+      "name": "Singapore Management University",
+      "city": "Singapore",
+      "country": "SG",
+      "lat": 1.297,
+      "lon": 103.85,
+      "kind": "bilateral",
+      "source_url": "https://www.qmul.ac.uk/international/global-opportunities/outgoing-students/exchange-programmes/where-can-i-go/destinations-beyond-europe-/index.html",
+      "valid": "2027/28 mobilities (listed for EECS, academic year abroad)"
+    }
+  ]
+}

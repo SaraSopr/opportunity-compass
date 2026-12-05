@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "rogue_networks",
+      "front_man": "rogue_networks_node",
+      "aliases": [
+        "rogue_networks",
+        "rogue_networks_node"
+      ],
+      "url": "rogue_networks"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

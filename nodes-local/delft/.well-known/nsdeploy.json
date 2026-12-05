@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "delft_networks",
+      "front_man": "delft_networks_node",
+      "aliases": [
+        "delft_networks",
+        "delft_networks_node"
+      ],
+      "url": "delft_networks"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

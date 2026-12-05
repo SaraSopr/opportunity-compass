@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "hkustgz_networks"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

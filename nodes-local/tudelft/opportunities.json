@@ -1,0 +1,210 @@
+{
+  "node": {
+    "id": "tudelft",
+    "name": "TU Delft – university calls (unofficial)",
+    "kind": "university",
+    "unofficial": true,
+    "country": "NL",
+    "city": "Delft",
+    "description": "Unofficial demo node for TU Delft: university-wide calls, its official partners (IDEA League, ENHANCE, exchange partners), and its labs that publish a node. Data copied from public pages; always check the source_url.",
+    "updated": "2026-11-27",
+    "official_domains": [
+      "tudelft.nl"
+    ]
+  },
+  "opportunities": [
+    {
+      "id": "TUDELFT-MSC-2027-EU-EFTA",
+      "title": "TU Delft MSc admission, September 2027 intake, EU/EFTA applicants (e.g. MSc Computer Science, Computer & Embedded Systems Engineering, Electrical Engineering, Data Science and AI Technology)",
+      "description": "Two-year MSc programmes at TU Delft. For EU/EFTA applicants the deadline is 1 April for all MSc programmes. For non-EU/EFTA applicants to the listed EEMCS programmes the deadline is 15 January, the start of judging, so it is not listed here.",
+      "type": "master",
+      "access": "open",
+      "host": {
+        "org": "Delft University of Technology (TU Delft)",
+        "country": "NL"
+      },
+      "degree_awarded_by": "Delft University of Technology",
+      "topics": [
+        "computer science",
+        "embedded systems",
+        "electrical engineering",
+        "data science",
+        "artificial intelligence"
+      ],
+      "eligibility": {
+        "min_degree": "bachelor",
+        "notes": "This deadline applies to EU/EFTA applicants. Non-EU/EFTA applicants to Computer Science, Computer & Embedded Systems Engineering, Data Science and AI Technology, Electrical Engineering and other listed programmes have an earlier deadline of 15 January, 23:59 CET. Non-EU/EFTA applicants to all other MSc programmes also have 1 April. One application per academic year, for one MSc only. Programme-specific admission requirements apply. EU/EFTA applicants can submit the English certificate until 1 July (23:59 CEST). The dates page states no year; it is assumed to apply to the Sept 2027 intake."
+      },
+      "deadline": "2027-04-01T23:59:00+02:00",
+      "start": null,
+      "duration_months": 24,
+      "documents": [
+        "Studielink enrolment application",
+        "Application in the Osiaan portal with the programme's required documents (listed on the TU Delft 'Required documents' page)",
+        "English language certificate (EU/EFTA: may follow by 1 July)"
+      ],
+      "how_to_apply": "Register in Studielink (Delft University of Technology, WO Master, full-time), activate your NetID, then complete the Osiaan application, upload your documents, pay the non-refundable EUR 100 application fee and submit by 1 April 2027, 23:59 CEST. Decision within 12 weeks of a complete application. Procedure: https://tudelft.nl/onderwijs/toelating-en-aanmelding/msc-international-diploma/application-procedure.",
+      "application_fee": {
+        "amount": 100,
+        "currency": "EUR"
+      },
+      "source_url": "https://tudelft.nl/onderwijs/toelating-en-aanmelding/msc-international-diploma/dates-deadlines",
+      "last_verified": "2026-11-27"
+    },
+    {
+      "id": "TUDELFT-IDEALEAGUE-RESEARCH-GRANT",
+      "title": "IDEA League Research Grant for TU Delft students (research stay of 91 days to 6 months at an IDEA League university)",
+      "description": "Grant for TU Delft BSc/MSc students and PhD candidates doing an on-site, full-time research project at an IDEA League partner (ETH Zurich, RWTH Aachen, Politecnico di Milano, Chalmers). Reimbursement: EUR 600 per month for BSc and MSc students, EUR 300 per month for PhD candidates.",
+      "type": "scholarship",
+      "access": "own_students",
+      "host": {
+        "org": "TU Delft (grant for stays at IDEA League partner universities)",
+        "country": "NL"
+      },
+      "topics": [
+        "research visit",
+        "student mobility"
+      ],
+      "eligibility": {
+        "notes": "You must be enrolled as a TU Delft BSc/MSc student or employed as a PhD candidate, and not be in a joint or exchange programme with foreign universities (exchange students get the SEMP grant instead). At least 50% of the project must be recognised by the Board of Examiners. The stay is full-time and on-site, 91 days to 6 months. Your TU Delft supervisor defines the project with you, finds the IDEA League partner and makes first contact. Travel must comply with Dutch Ministry of Foreign Affairs advice. Register the stay in Osiris."
+      },
+      "deadline": null,
+      "start": null,
+      "documents": [],
+      "how_to_apply": "Rolling: apply 8 to 12 weeks before the start of the stay. There is no fixed date. The pages checked do not list documents or the procedure; see the TU Delft study-abroad pages. Eligibility: https://tudelft.nl/en/student/my-study-me/education/study-abroad/funding-scholarships/idea-league-research-grant/eligibility.",
+      "source_url": "https://tudelft.nl/en/student/my-study-me/education/study-abroad/funding-scholarships/idea-league-research-grant",
+      "last_verified": "2026-11-27"
+    }
+  ],
+  "trusted_peers": [
+    {
+      "url": "http://127.0.0.1:8092/delft_networks",
+      "label": "TU Delft – opportunities (unofficial)",
+      "kind": "member",
+      "relation": "TU Delft is the coordinator of the MSCA Doctoral Network RESILIOUS (CORDIS 101311731, 2027-2030), whose TU Delft positions make up the Delft node. The DC01 position page gives TU Delft Building 28, Van Mourik Broekmanweg 6 (the EEMCS/EWI building) as the workplace. No tudelft.nl page naming the hosting EEMCS group was found.",
+      "relation_source_url": "https://cordis.europa.eu/project/id/101311731"
+    }
+  ],
+  "partners": [
+    {
+      "name": "ETH Zurich",
+      "city": "Zurich",
+      "country": "CH",
+      "lat": 47.376,
+      "lon": 8.548,
+      "kind": "alliance",
+      "source_url": "https://tudelft.nl/en/student/my-study-me/education/study-abroad/university-exchange-partners-networks",
+      "valid": "IDEA League (founded 1999); also ENHANCE member"
+    },
+    {
+      "name": "RWTH Aachen University",
+      "city": "Aachen",
+      "country": "DE",
+      "lat": 50.778,
+      "lon": 6.078,
+      "kind": "alliance",
+      "source_url": "https://tudelft.nl/en/student/my-study-me/education/study-abroad/university-exchange-partners-networks",
+      "valid": "IDEA League (founded 1999); also ENHANCE member"
+    },
+    {
+      "name": "Politecnico di Milano",
+      "city": "Milan",
+      "country": "IT",
+      "lat": 45.478,
+      "lon": 9.227,
+      "kind": "alliance",
+      "source_url": "https://tudelft.nl/en/student/my-study-me/education/study-abroad/university-exchange-partners-networks",
+      "valid": "IDEA League (joined March 2016); also ENHANCE member"
+    },
+    {
+      "name": "Chalmers University of Technology",
+      "city": "Gothenburg",
+      "country": "SE",
+      "lat": 57.69,
+      "lon": 11.974,
+      "kind": "alliance",
+      "source_url": "https://tudelft.nl/en/student/my-study-me/education/study-abroad/university-exchange-partners-networks",
+      "valid": "IDEA League (founded 1999); also ENHANCE member"
+    },
+    {
+      "name": "Norwegian University of Science and Technology (NTNU)",
+      "city": "Trondheim",
+      "country": "NO",
+      "lat": 63.42,
+      "lon": 10.402,
+      "kind": "alliance",
+      "source_url": "https://enhanceuniversity.eu/",
+      "valid": "ENHANCE European University alliance (TU Delft member since Nov 2022)"
+    },
+    {
+      "name": "Technische Universität Berlin",
+      "city": "Berlin",
+      "country": "DE",
+      "lat": 52.513,
+      "lon": 13.327,
+      "kind": "alliance",
+      "source_url": "https://enhanceuniversity.eu/",
+      "valid": "ENHANCE European University alliance (TU Delft member since Nov 2022)"
+    },
+    {
+      "name": "Universitat Politècnica de València",
+      "city": "Valencia",
+      "country": "ES",
+      "lat": 39.481,
+      "lon": -0.34,
+      "kind": "alliance",
+      "source_url": "https://enhanceuniversity.eu/",
+      "valid": "ENHANCE European University alliance (TU Delft member since Nov 2022)"
+    },
+    {
+      "name": "Warsaw University of Technology",
+      "city": "Warsaw",
+      "country": "PL",
+      "lat": 52.221,
+      "lon": 21.01,
+      "kind": "alliance",
+      "source_url": "https://enhanceuniversity.eu/",
+      "valid": "ENHANCE European University alliance (TU Delft member since Nov 2022)"
+    },
+    {
+      "name": "National University of Singapore (NUS)",
+      "city": "Singapore",
+      "country": "SG",
+      "lat": 1.297,
+      "lon": 103.776,
+      "kind": "bilateral",
+      "source_url": "https://www.tudelft.nl/studenten/ewi-studentenportal/onderwijs/study-abroad/exchange-partner-universities/asia/singapore",
+      "valid": "not stated (EEMCS exchange partner, TU Delft-wide contract SIN SING01, BSc and MSc)"
+    },
+    {
+      "name": "Tokyo Institute of Technology (as named on the TU Delft page)",
+      "city": "Tokyo",
+      "country": "JP",
+      "lat": 35.605,
+      "lon": 139.684,
+      "kind": "bilateral",
+      "source_url": "https://www.tudelft.nl/studenten/ewi-studentenportal/onderwijs/study-abroad/exchange-partner-universities/asia/japan",
+      "valid": "not stated (EEMCS exchange partner, BSc and MSc)"
+    },
+    {
+      "name": "University of Melbourne",
+      "city": "Melbourne",
+      "country": "AU",
+      "lat": -37.796,
+      "lon": 144.961,
+      "kind": "bilateral",
+      "source_url": "https://www.tudelft.nl/studenten/ewi-studentenportal/onderwijs/study-abroad/exchange-partner-universities/oceanie/australia",
+      "valid": "not stated (EEMCS exchange partner, BSc and MSc)"
+    },
+    {
+      "name": "University of Waterloo",
+      "city": "Waterloo",
+      "country": "CA",
+      "lat": 43.472,
+      "lon": -80.545,
+      "kind": "bilateral",
+      "source_url": "https://www.tudelft.nl/studenten/ewi-studentenportal/onderwijs/study-abroad/exchange-partner-universities/north-america/canada",
+      "valid": "not stated (EEMCS exchange partner, TU Delft-wide contract CD WATE01, BSc and MSc)"
+    }
+  ]
+}

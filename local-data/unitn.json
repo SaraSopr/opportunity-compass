@@ -1,0 +1,326 @@
+{
+  "node": {
+    "id": "unitn",
+    "name": "UniTrento – International Office (unofficial)",
+    "kind": "university",
+    "unofficial": true,
+    "country": "IT",
+    "city": "Trento",
+    "description": "Unofficial demo node for the University of Trento: university-wide calls for its students, its official partner universities, and its labs that publish a node. Data copied from public pages; always check the source_url.",
+    "updated": "2026-11-27",
+    "official_domains": [
+      "unitn.it"
+    ]
+  },
+  "opportunities": [
+    {
+      "id": "UNITN-ERASMUS-STUDY-2027-28",
+      "title": "Erasmus+ long-term study mobility 2027/28 (University of Trento call)",
+      "description": "UniTrento-wide Erasmus+ call for study or thesis research at a partner university for 2 to 12 months, between 1 June 2027 and 30 September 2028. DISI students use the Polo Collina destinations (Annex 1B).",
+      "type": "exchange",
+      "access": "own_students",
+      "host": {
+        "org": "University of Trento, International Mobility Office (destinations: Erasmus+ partner universities)",
+        "country": "IT"
+      },
+      "topics": [
+        "student mobility",
+        "Erasmus+",
+        "computer science",
+        "information engineering"
+      ],
+      "eligibility": {
+        "nationalities": "any",
+        "notes": "UniTrento students only: you must be regularly enrolled and on schedule in a UniTrento bachelor's, master's, single-cycle or PhD programme, and meet the minimum credit (CFU) and department requirements for your year. The language level for each destination must be certified by the deadline. PhD candidates must meet set language levels and do not receive the socioeconomic supplement. Grant per 30 days: EUR 400 (e.g. AT, BE, DE, FR, IE, NL, NO, SE) or EUR 350 (e.g. ES, PT, PL, CZ, GR, TR). Supplements: EUR 250 for students with fewer opportunities (e.g. ISEE University 2027 of EUR 25,000 or less) and EUR 120 (Fondo Giovani). Travel contribution EUR 28 to 580, with a green-travel top-up. The call mentions no charge to apply."
+      },
+      "deadline": "2027-01-19T12:00:00+01:00",
+      "start": null,
+      "documents": [
+        "Study project or thesis-research project for each destination (Annex 3 or 4 template; Annex 5 for PhD candidates), countersigned by your supervisor",
+        "Language certificates, if applicable",
+        "For thesis research: acceptance by the host supervisor (an email is enough)",
+        "For first-year master's students or holders of foreign degrees: self-certification or transcript with weighted average"
+      ],
+      "how_to_apply": "Apply online from 25 Nov 2026 through the application tool on the UniTrento 'Erasmus+ per studio di lunga durata' page. Rank up to 4 destinations and choose a semester. Deadline: 19 Jan 2027, 12:00 CET. Submitted applications cannot be changed. Requests to add a language exam to the study plan close 1 Dec 2026, 12:00. Results by 31 Mar 2027. Call: https://www.unitn.it/sites/default/files/2026-11/BandoEr%2Bper-studio_lunga-durata_2027-28.pdf. Destinations for DISI (Polo Collina, Annex 1B): https://www.unitn.it/sites/default/files/2026-11/All1B_Erasmus%2B_DestinazioniPoloCollina_2027-28.xlsx. Contact: mobility-st@unitn.it.",
+      "source_url": "https://www.unitn.it/it/internazionale/andare-allestero/studio/erasmus-studio-di-lunga-durata",
+      "last_verified": "2026-11-27"
+    },
+    {
+      "id": "UNITN-BILATERAL-2027-28",
+      "title": "Bilateral Agreements (Accordi Bilaterali) 2027/28: one semester at a non-EU partner university",
+      "description": "UniTrento call with 90 funded places for one semester of study at partner universities outside the Erasmus+ area. Polo Collina, which includes DISI, has 16 places.",
+      "type": "exchange",
+      "access": "own_students",
+      "host": {
+        "org": "University of Trento, International Mobility Office (destinations: bilateral partner universities outside Europe)",
+        "country": "IT"
+      },
+      "topics": [
+        "student mobility",
+        "worldwide exchange",
+        "computer science",
+        "information engineering"
+      ],
+      "eligibility": {
+        "nationalities": "any",
+        "notes": "UniTrento students only: you must be regularly enrolled and on schedule. Exceptions: single-course students with a first-level degree seeking master's admission, and bachelor's students graduating by March 2027 who will enrol in a UniTrento master's for 2027/28. Minimum CFU, language and destination requirements apply. Double-degree grant holders and students with an overlapping mobility grant cannot apply. Grant (gross): EUR 3,500 per semester, plus EUR 1,250 per semester if ISEE Università 2027 is EUR 25,000 or less, plus a one-off EUR 1,500 travel contribution. Host universities cannot charge enrolment fees but may charge service contributions. The call mentions no charge to apply."
+      },
+      "deadline": "2027-01-19T12:00:00+01:00",
+      "start": null,
+      "documents": [
+        "Video presentation of motivation and study goals (unlisted link; max 4 min for one destination, 5 min for two)",
+        "Study project for each destination",
+        "CV in Italian or English",
+        "Proof of the language requirement",
+        "Self-certification of weighted average or official transcript, where required"
+      ],
+      "how_to_apply": "Apply online through the UniTrento 'Accordi bilaterali' page and rank up to 2 destinations with the semester. Deadline: 19 Jan 2027, 12:00 CET. Final rankings by 31 Mar 2027. Call: https://www.unitn.it/sites/default/files/2026-11/BANDO_UNICO_AB_27_28.pdf. Polo Collina destinations (Allegato 1B, updated 26 Nov 2026): https://www.unitn.it/sites/default/files/2026-11/Allegato_1B_POLO%20COLLINA_26_11_2026.xlsx.",
+      "source_url": "https://www.unitn.it/it/internazionale/andare-allestero/studio/accordi-bilaterali",
+      "last_verified": "2026-11-27"
+    },
+    {
+      "id": "UNITN-DOUBLE-DEGREE-2027-28",
+      "title": "Double Degree call 2027/28 (DISI destinations: T.I.M.E. / Groupe des Écoles Centrale and University of Zagreb FER)",
+      "description": "UniTrento double-degree call. For Information Engineering and Computer Science it offers 1 place at the Groupe des Écoles Centrale through T.I.M.E. (CentraleSupélec, Lyon, Nantes, Lille or Méditerranée; 4 semesters from Sept 2027; for the MSc Information Engineering and the MSc Artificial Intelligence Systems). It also offers 2 places at the University of Zagreb, with a FER bachelor's title (2 semesters from Sept 2027, for 2nd-year students of the BSc Computer, Communications and Electronic Engineering).",
+      "type": "exchange",
+      "access": "own_students",
+      "host": {
+        "org": "University of Trento, International Mobility Office (partners: Groupe des Écoles Centrale, FR; University of Zagreb, HR)",
+        "country": "IT"
+      },
+      "degree_awarded_by": "University of Trento and the partner institution (double degree)",
+      "topics": [
+        "double degree",
+        "information engineering",
+        "artificial intelligence",
+        "computer and communications engineering"
+      ],
+      "eligibility": {
+        "nationalities": "any",
+        "notes": "UniTrento students only, enrolled in an eligible programme and meeting the destination's language requirement. Out-of-course students can only apply for places without a grant. Centrale/T.I.M.E.: first-year MSc Information Engineering or Artificial Intelligence Systems students. French A2 at application; B1 (B2 for Centrale Lyon) by the April nomination deadline. At departure: all first-year credits and, for AI Systems, a weighted average of at least 26/30. Zagreb: English B2, a weighted average of at least 25/30, and credits of the first two bachelor years completed by departure. Grant (gross per semester): EUR 2,500 for Europe, plus EUR 1,250 if ISEE is EUR 25,000 or less, plus a EUR 500 travel contribution. Partner tuition, if any, is not covered."
+      },
+      "deadline": "2027-01-19T12:00:00+01:00",
+      "start": "2027-09-01",
+      "documents": [
+        "Motivation letter in Italian or English (max 2 pages), including a study plan",
+        "Language certificates, if available",
+        "Europass CV (PDF)",
+        "Self-certification of exams and weighted average, or transcript for foreign degrees (first-year master's students)",
+        "Self-certification of exams passed but not yet recorded in ESSE3"
+      ],
+      "how_to_apply": "Apply online from 25 Nov 2026 through the UniTrento 'Doppia laurea e doppio titolo' page. List up to 2 destinations. Deadline: 19 Jan 2027, 12:00 CET. Interviews are announced at least 3 days in advance. Call: https://www.unitn.it/sites/default/files/2026-11/Bando_Doppia_Laurea_27-28.pdf. Science and Technology destinations (Annex 1B): https://www.unitn.it/sites/default/files/2026-11/All_1B_Destinazioni_DL_27-28Discipline_Tecnico_Scientifiche.pdf. Coordinators: Prof. Chiara Di Francescomarino (Centrale), Prof. Paolo Casari (Zagreb).",
+      "source_url": "https://www.unitn.it/it/internazionale/andare-allestero/studio/doppia-laurea",
+      "last_verified": "2026-11-27"
+    },
+    {
+      "id": "UNITN-ERASMUS-TRAINEESHIP-MONTHLY",
+      "title": "Traineeship abroad (Erasmus+ in Europe, UniTrento-funded outside Europe): curricular or post-graduate, monthly selection",
+      "description": "Always-open UniTrento call for a 60 to 180 day traineeship at a company, lab or university abroad that you find yourself. It covers curricular traineeships and post-graduate traineeships, which must be completed within 12 months of graduation. Applications close on the last day of each month, and results come by the 15th of the next month.",
+      "type": "internship",
+      "access": "own_students",
+      "host": {
+        "org": "University of Trento (host organisation chosen by the student)",
+        "country": "IT"
+      },
+      "topics": [
+        "traineeship",
+        "industry experience",
+        "research internship",
+        "Erasmus+"
+      ],
+      "eligibility": {
+        "nationalities": "any",
+        "languages": [],
+        "notes": "UniTrento bachelor's, master's or PhD students only. You must still be a student when you apply: recent graduates are eligible only if they applied before graduating (post-graduate traineeship). Applications are refused if you are more than one year past your expected graduation. First- or second-level 'Master' (non-degree) students and incoming double-degree students are excluded. GPA of at least 24/30 and minimum ECTS (except PhD). Language: at least B1 in the working language. Duration: 60 to 180 days, at least 32 h/week, in person. Grant: EUR 550 or 500 per month in Erasmus+ countries, UK and CH (by cost-of-living group), EUR 700 per month elsewhere, plus EUR 250 per month for students with fewer opportunities (not PhD). The call mentions no charge to apply."
+      },
+      "deadline": "2027-01-31T23:59:00+01:00",
+      "start": null,
+      "documents": [
+        "Acceptance letter from the host organisation",
+        "Motivation letter signed by your UniTrento supervisor"
+      ],
+      "how_to_apply": "Apply online for one destination by the last day of any month (next windows: 31 Jan, 28 Feb, 31 Mar 2027 and so on). The call gives no time of day; 23:59 CET is assumed. Results by the 15th of the following month. The traineeship can start no earlier than about 60 days after the end of the month you applied, e.g. 1 Apr 2027 for a January application. Confirm acceptance within 5 days of the results. Contact for DISI (Povo): mobility-st@unitn.it.",
+      "source_url": "https://www.unitn.it/sites/default/files/2026-06/Call%20for%20selection%20traineeship%20abroad_aggiornato%2015_06.pdf",
+      "last_verified": "2026-11-27"
+    },
+    {
+      "id": "UNITN-THESIS-ABROAD-MONTHLY",
+      "title": "Thesis research abroad (Ricerca tesi all'estero): monthly selection, 3-month grant",
+      "description": "Always-open UniTrento call to prepare your thesis at a university or research institution anywhere in the world, chosen with your UniTrento thesis supervisor. Minimum 3 months.",
+      "type": "exchange",
+      "access": "own_students",
+      "host": {
+        "org": "University of Trento (host institution chosen with the thesis supervisor)",
+        "country": "IT"
+      },
+      "topics": [
+        "thesis research",
+        "research visit",
+        "student mobility"
+      ],
+      "eligibility": {
+        "nationalities": "any",
+        "notes": "UniTrento students only. Mobility must start before 31 July of your first out-of-course year. Language at least B1 in the host's language (self-certified). Minimum credits: 144 CFU (bachelor's), 240 (single-cycle), 70 (master's; 60 for Physics). Mobility to Ukraine, Russia, Israel and the Middle East is suspended. Taxable flat grant for 3 months: EUR 1,650 (ISEE of EUR 25,000 or less) or EUR 900 (above) for EU/EEA/EFTA destinations, and EUR 2,850 or EUR 2,100 for non-EU destinations. Non-EU students admitted under the non-EU quota automatically get the higher amount."
+      },
+      "deadline": "2027-01-31T23:59:00+01:00",
+      "start": null,
+      "documents": [
+        "Online application with a self-certified language level and the host chosen with your thesis supervisor"
+      ],
+      "how_to_apply": "Apply online by 23:59 Italian time on the last day of any month (next windows: 31 Jan 2027, 28 Feb 2027 and so on). Results by the 15th of the following month. Research may begin 60 days after the end of the month you applied. Application form: https://webapps.unitn.it/Apply/it/MyUnitn/Home/415/mob-out/RicThPfExt_26_27_bis.",
+      "source_url": "https://www.unitn.it/it/internazionale/andare-allestero/studio/tesi-allestero",
+      "last_verified": "2026-11-27"
+    }
+  ],
+  "trusted_peers": [
+    {
+      "url": "http://127.0.0.1:8091/trento_networks",
+      "label": "University of Trento – DISI opportunities (unofficial)",
+      "kind": "member",
+      "relation": "DISI (Department of Information Engineering and Computer Science, director Paolo Giorgini) is listed in the University of Trento directory of departments. The Trento node publishes DISI-linked positions.",
+      "relation_source_url": "https://www.unitn.it/en/node/1617/mid/2720"
+    }
+  ],
+  "partners": [
+    {
+      "name": "Technical University of Denmark (DTU)",
+      "city": "Kongens Lyngby",
+      "country": "DK",
+      "lat": 55.786,
+      "lon": 12.523,
+      "kind": "erasmus",
+      "source_url": "https://www.disi.unitn.it/alfresco/download/workspace/SpacesStore/0acb3576-3683-4c74-8b35-7636832c744a/Graduatoria-ERASMUS-26-27_Dip-Ing-e-Scienza-dell-Informazione.pdf",
+      "valid": "2026/27 (DISI Erasmus+ ranking list, code DK LYNGBY01)"
+    },
+    {
+      "name": "KU Leuven",
+      "city": "Leuven",
+      "country": "BE",
+      "lat": 50.878,
+      "lon": 4.7,
+      "kind": "erasmus",
+      "source_url": "https://www.disi.unitn.it/alfresco/download/workspace/SpacesStore/0acb3576-3683-4c74-8b35-7636832c744a/Graduatoria-ERASMUS-26-27_Dip-Ing-e-Scienza-dell-Informazione.pdf",
+      "valid": "2026/27 (DISI Erasmus+ ranking list, code B LEUVEN01)"
+    },
+    {
+      "name": "Eindhoven University of Technology (TU/e)",
+      "city": "Eindhoven",
+      "country": "NL",
+      "lat": 51.449,
+      "lon": 5.491,
+      "kind": "erasmus",
+      "source_url": "https://www.disi.unitn.it/alfresco/download/workspace/SpacesStore/0acb3576-3683-4c74-8b35-7636832c744a/Graduatoria-ERASMUS-26-27_Dip-Ing-e-Scienza-dell-Informazione.pdf",
+      "valid": "2026/27 (DISI Erasmus+ ranking list, code NL EINDHOV17)"
+    },
+    {
+      "name": "Aalto University",
+      "city": "Espoo",
+      "country": "FI",
+      "lat": 60.187,
+      "lon": 24.828,
+      "kind": "erasmus",
+      "source_url": "https://www.disi.unitn.it/alfresco/download/workspace/SpacesStore/0acb3576-3683-4c74-8b35-7636832c744a/Graduatoria-ERASMUS-26-27_Dip-Ing-e-Scienza-dell-Informazione.pdf",
+      "valid": "2026/27 (DISI Erasmus+ ranking list, code SF ESPOO12)"
+    },
+    {
+      "name": "Technical University of Munich (TUM)",
+      "city": "Munich",
+      "country": "DE",
+      "lat": 48.15,
+      "lon": 11.568,
+      "kind": "erasmus",
+      "source_url": "https://www.disi.unitn.it/alfresco/download/workspace/SpacesStore/0acb3576-3683-4c74-8b35-7636832c744a/Graduatoria-ERASMUS-26-27_Dip-Ing-e-Scienza-dell-Informazione.pdf",
+      "valid": "2026/27 (DISI Erasmus+ ranking list, code D MUNCHEN02)"
+    },
+    {
+      "name": "Czech Technical University in Prague",
+      "city": "Prague",
+      "country": "CZ",
+      "lat": 50.103,
+      "lon": 14.391,
+      "kind": "erasmus",
+      "source_url": "https://www.disi.unitn.it/alfresco/download/workspace/SpacesStore/0acb3576-3683-4c74-8b35-7636832c744a/Graduatoria-ERASMUS-26-27_Dip-Ing-e-Scienza-dell-Informazione.pdf",
+      "valid": "2026/27 (DISI Erasmus+ ranking list, code CZ PRAHA10)"
+    },
+    {
+      "name": "TU Wien (Vienna University of Technology)",
+      "city": "Vienna",
+      "country": "AT",
+      "lat": 48.199,
+      "lon": 16.37,
+      "kind": "erasmus",
+      "source_url": "https://www.disi.unitn.it/alfresco/download/workspace/SpacesStore/0acb3576-3683-4c74-8b35-7636832c744a/Graduatoria-ERASMUS-26-27_Dip-Ing-e-Scienza-dell-Informazione.pdf",
+      "valid": "2026/27 (DISI Erasmus+ ranking list, code A WIEN02)"
+    },
+    {
+      "name": "Universitat Politècnica de Catalunya – BarcelonaTech",
+      "city": "Barcelona",
+      "country": "ES",
+      "lat": 41.389,
+      "lon": 2.113,
+      "kind": "erasmus",
+      "source_url": "https://www.disi.unitn.it/alfresco/download/workspace/SpacesStore/0acb3576-3683-4c74-8b35-7636832c744a/Graduatoria-ERASMUS-26-27_Dip-Ing-e-Scienza-dell-Informazione.pdf",
+      "valid": "2026/27 (DISI Erasmus+ ranking list, code E BARCELO03)"
+    },
+    {
+      "name": "Warsaw University of Technology",
+      "city": "Warsaw",
+      "country": "PL",
+      "lat": 52.221,
+      "lon": 21.01,
+      "kind": "erasmus",
+      "source_url": "https://www.disi.unitn.it/alfresco/download/workspace/SpacesStore/0acb3576-3683-4c74-8b35-7636832c744a/Graduatoria-ERASMUS-26-27_Dip-Ing-e-Scienza-dell-Informazione.pdf",
+      "valid": "2026/27 (DISI Erasmus+ ranking list, code PL WARSZAW02)"
+    },
+    {
+      "name": "University of Twente",
+      "city": "Enschede",
+      "country": "NL",
+      "lat": 52.239,
+      "lon": 6.857,
+      "kind": "alliance",
+      "source_url": "https://www.eciu.eu/about-eciu",
+      "valid": "current ECIU member (page checked 2026-11-27); also a DISI Erasmus+ destination 2026/27 (NL ENSCHED01)"
+    },
+    {
+      "name": "Tecnológico de Monterrey",
+      "city": "Monterrey",
+      "country": "MX",
+      "lat": 25.651,
+      "lon": -100.29,
+      "kind": "alliance",
+      "source_url": "https://www.eciu.eu/about-eciu",
+      "valid": "current ECIU member (page checked 2026-11-27)"
+    },
+    {
+      "name": "CentraleSupélec (Groupe des Écoles Centrale, T.I.M.E. network)",
+      "city": "Gif-sur-Yvette",
+      "country": "FR",
+      "lat": 48.709,
+      "lon": 2.164,
+      "kind": "double_degree",
+      "source_url": "https://www.unitn.it/sites/default/files/2026-11/All_1B_Destinazioni_DL_27-28Discipline_Tecnico_Scientifiche.pdf",
+      "valid": "2027/28 (1 DISI place across the 5 Centrale schools)"
+    },
+    {
+      "name": "University of Zagreb, Faculty of Electrical Engineering and Computing (FER)",
+      "city": "Zagreb",
+      "country": "HR",
+      "lat": 45.801,
+      "lon": 15.971,
+      "kind": "double_degree",
+      "source_url": "https://www.unitn.it/sites/default/files/2026-11/All_1B_Destinazioni_DL_27-28Discipline_Tecnico_Scientifiche.pdf",
+      "valid": "2027/28 (2 places, bachelor level)"
+    },
+    {
+      "name": "KTH Royal Institute of Technology",
+      "city": "Stockholm",
+      "country": "SE",
+      "lat": 59.35,
+      "lon": 18.071,
+      "kind": "double_degree",
+      "source_url": "https://masterschool.28digital.eu/cloud-and-networking-infrastructure-and-hpc",
+      "valid": "2027 intake (28DIGITAL / ex EIT Digital Master School, Cloud and Network Infrastructures and HPC, with Trento as entry/exit)"
+    }
+  ]
+}

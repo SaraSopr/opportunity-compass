@@ -1,0 +1,320 @@
+{
+  "node": {
+    "id": "delft",
+    "name": "TU Delft – opportunities (unofficial)",
+    "unofficial": true,
+    "country": "NL",
+    "description": "Unofficial demo node listing opportunities linked to TU Delft: RESILIOUS doctoral positions, two other TU Delft PhD vacancies, a summer school and a mobility grant. Data copied from public pages; always check the source_url.",
+    "updated": "2026-12-05",
+    "official_domains": [
+      "tudelft.nl"
+    ],
+    "city": "Delft",
+    "member_of": {
+      "url": "http://127.0.0.1:8082/tudelft_networks",
+      "name": "Delft University of Technology (TU Delft)"
+    }
+  },
+  "opportunities": [
+    {
+      "id": "RESILIOUS-DC01",
+      "title": "DC01: Resilient architectures for LEO mega-constellations",
+      "description": "Can satellite networks stay connected when things go wrong?",
+      "type": "phd",
+      "access": "open",
+      "host": {
+        "org": "TU Delft",
+        "country": "NL"
+      },
+      "degree_awarded_by": "TU Delft",
+      "topics": [
+        "LEO satellite networks",
+        "mega-constellations",
+        "network resilience"
+      ],
+      "eligibility": {
+        "no_phd": true,
+        "mobility": {
+          "country": "NL",
+          "max_months": 12,
+          "window_months": 36
+        },
+        "nationalities": "any",
+        "languages": [],
+        "notes": "MSCA Doctoral Network rules. Applicant must meet the PhD admission requirements of the university associated with the position, including knowledge-security and export-control requirements under EU legislation. Language requirements and start date: not stated by the source."
+      },
+      "deadline": "2026-12-31T23:59:00+01:00",
+      "start": null,
+      "duration_months": 36,
+      "documents": [
+        "CV",
+        "Copies of Bachelor's and Master's degrees",
+        "Academic transcripts",
+        "Research statement (max 800 words; one specific question related to the position, why it is interesting/challenging, how to start investigating it, plus one assumption to question or one experiment that could disprove the idea)"
+      ],
+      "how_to_apply": "Apply online via https://recruitment.resilious.eu/calls/res-2026 (deadline 31 Dec 2026, 23:59 CET). Contact: apply@resilious.eu. The network states it appreciates human-written text; the research statement may be discussed at interview.",
+      "research_exchanges": [
+        "Lasting Software",
+        "Qascom"
+      ],
+      "source_url": "https://recruitment.resilious.eu/positions/DC01",
+      "last_verified": "2026-11-27",
+      "network": {
+        "name": "MSCA Doctoral Network RESILIOUS (HORIZON-TMA-MSCA-DN, 2027-01-01 to 2030-12-31, coord. TU Delft)",
+        "source_url": "https://cordis.europa.eu/project/id/101311731"
+      }
+    },
+    {
+      "id": "RESILIOUS-DC06",
+      "title": "DC06: Threat monitoring and proximity detection for satellite safety",
+      "description": "How close is too close when satellites meet in orbit?",
+      "type": "phd",
+      "access": "open",
+      "host": {
+        "org": "TU Delft",
+        "country": "NL"
+      },
+      "degree_awarded_by": "TU Delft",
+      "topics": [
+        "space situational awareness",
+        "proximity detection",
+        "satellite safety"
+      ],
+      "eligibility": {
+        "no_phd": true,
+        "mobility": {
+          "country": "NL",
+          "max_months": 12,
+          "window_months": 36
+        },
+        "nationalities": "any",
+        "languages": [],
+        "notes": "MSCA Doctoral Network rules. Applicant must meet the PhD admission requirements of the university associated with the position, including knowledge-security and export-control requirements under EU legislation. Language requirements and start date: not stated by the source."
+      },
+      "deadline": "2026-12-31T23:59:00+01:00",
+      "start": null,
+      "duration_months": 36,
+      "documents": [
+        "CV",
+        "Copies of Bachelor's and Master's degrees",
+        "Academic transcripts",
+        "Research statement (max 800 words; one specific question related to the position, why it is interesting/challenging, how to start investigating it, plus one assumption to question or one experiment that could disprove the idea)"
+      ],
+      "how_to_apply": "Apply online via https://recruitment.resilious.eu/calls/res-2026 (deadline 31 Dec 2026, 23:59 CET). Contact: apply@resilious.eu. The network states it appreciates human-written text; the research statement may be discussed at interview.",
+      "research_exchanges": [
+        "Qascom",
+        "Nokia (mentioned in description)"
+      ],
+      "source_url": "https://recruitment.resilious.eu/positions/DC06",
+      "last_verified": "2026-11-27",
+      "network": {
+        "name": "MSCA Doctoral Network RESILIOUS (HORIZON-TMA-MSCA-DN, 2027-01-01 to 2030-12-31, coord. TU Delft)",
+        "source_url": "https://cordis.europa.eu/project/id/101311731"
+      }
+    },
+    {
+      "id": "RESILIOUS-DC08",
+      "title": "DC08: Threat detection via ISAC-enabled mobile networks for low-altitude aerial intrusion sensing",
+      "description": "Could mobile networks help us detect drones in the sky?",
+      "type": "phd",
+      "access": "open",
+      "host": {
+        "org": "Nokia",
+        "country": "DE"
+      },
+      "degree_awarded_by": "TU Delft",
+      "topics": [
+        "ISAC",
+        "mobile networks",
+        "drone detection",
+        "sensing"
+      ],
+      "eligibility": {
+        "no_phd": true,
+        "mobility": {
+          "country": "DE",
+          "max_months": 12,
+          "window_months": 36
+        },
+        "nationalities": "any",
+        "languages": [],
+        "notes": "MSCA Doctoral Network rules. Applicant must meet the PhD admission requirements of the university associated with the position, including knowledge-security and export-control requirements under EU legislation. Language requirements and start date: not stated by the source."
+      },
+      "deadline": "2026-12-31T23:59:00+01:00",
+      "start": null,
+      "duration_months": 36,
+      "documents": [
+        "CV",
+        "Copies of Bachelor's and Master's degrees",
+        "Academic transcripts",
+        "Research statement (max 800 words; one specific question related to the position, why it is interesting/challenging, how to start investigating it, plus one assumption to question or one experiment that could disprove the idea)"
+      ],
+      "how_to_apply": "Apply online via https://recruitment.resilious.eu/calls/res-2026 (deadline 31 Dec 2026, 23:59 CET). Contact: apply@resilious.eu. The network states it appreciates human-written text; the research statement may be discussed at interview.",
+      "research_exchanges": [
+        "TU Delft",
+        "Qascom"
+      ],
+      "source_url": "https://recruitment.resilious.eu/positions/DC08",
+      "last_verified": "2026-11-27",
+      "network": {
+        "name": "MSCA Doctoral Network RESILIOUS (HORIZON-TMA-MSCA-DN, 2027-01-01 to 2030-12-31, coord. TU Delft)",
+        "source_url": "https://cordis.europa.eu/project/id/101311731"
+      }
+    },
+    {
+      "id": "NLSPACE-SUMMERSCHOOL-2027",
+      "title": "NL Space Summer School 2027 (Leiden-Delft-Erasmus, 4-9 July 2027)",
+      "description": "Six-day space summer school hosted and funded by Stichting NL Space Campus, with TU Delft, Leiden University and Erasmus University Rotterdam as main partners. Participation cost for non-LDE students EUR 320-370 depending on when you register (LDE students EUR 270-320); accommodation and flights not included.",
+      "type": "summer_school",
+      "access": "open",
+      "host": {
+        "org": "Stichting NL Space Campus (main partners: TU Delft, Leiden University, Erasmus University Rotterdam)",
+        "country": "NL"
+      },
+      "topics": [
+        "space sector",
+        "space technology",
+        "satellites"
+      ],
+      "eligibility": {
+        "languages": [],
+        "notes": "Students aged 18+ studying at a registered European or Dutch institution; young professionals (roughly up to age 30/31) also eligible. No prior space knowledge needed. European nationals are prioritised; non-European applicants should email the organisers with their nationality. FAQ wording on minimum study year is ambiguous."
+      },
+      "deadline": "2027-05-20T23:59:00+02:00",
+      "start": "2027-07-04",
+      "documents": [
+        "Short motivation",
+        "Study background",
+        "Valid passport or ID"
+      ],
+      "how_to_apply": "Pre-register now at events.nlspacecampus.eu/summerschool2027; registration opens 1 February 2027. Price tiers end 7 April, 30 April and 20 May; after that, places are offered 'until capacity is reached'. Accepted applicants get payment instructions by email; the place is confirmed on payment. Contact: summerschool@nlspacecampus.eu.",
+      "source_url": "https://www.nlspacecampus.eu/lde-nlspacecampus-summerschool/",
+      "last_verified": "2026-11-27"
+    },
+    {
+      "id": "TUDELFT-IDEALEAGUE-RESEARCH-GRANT",
+      "title": "IDEA League Research Grant for TU Delft students (research stay of 91 days to 6 months at an IDEA League university)",
+      "description": "Grant for TU Delft BSc/MSc students and PhD candidates doing an on-site, full-time research project at an IDEA League partner (ETH Zurich, RWTH Aachen, Politecnico di Milano, Chalmers). Reimbursement: BSc and MSc EUR 600 per month; PhD EUR 300.",
+      "type": "scholarship",
+      "access": "own_students",
+      "host": {
+        "org": "TU Delft (grant for stays at IDEA League partner universities)",
+        "country": "NL"
+      },
+      "topics": [
+        "research visit",
+        "student mobility"
+      ],
+      "eligibility": {
+        "notes": "Must be enrolled as a TU Delft BSc/MSc student or employed as a PhD candidate; not in a joint or exchange programme with foreign universities (exchange students: SEMP grant instead). At least 50% of the project must be recognised by the Board of Examiners. Full-time, on-site, 91 days to 6 months. The TU Delft supervisor defines the project with you, finds the IDEA League partner and makes first contact. Travel must comply with Dutch Ministry of Foreign Affairs advice; register the stay in Osiris."
+      },
+      "deadline": null,
+      "start": null,
+      "documents": [],
+      "how_to_apply": "Rolling: apply 8-12 weeks before the start date of the stay (no fixed date). Documents and procedure are not listed on the pages checked; see the TU Delft study-abroad pages.",
+      "source_url": "https://tudelft.nl/en/student/my-study-me/education/study-abroad/funding-scholarships/idea-league-research-grant",
+      "last_verified": "2026-11-27"
+    },
+    {
+      "id": "TUDELFT-CYS-PHD-SECURITY-2027",
+      "title": "PhD Position Computer Security and Applied Cryptography (TU Delft, Cybersecurity group)",
+      "description": "Four-year PhD in the EEMCS Cybersecurity (CYS) group: private computing, privacy-enhancing technologies, secure multiparty computation and applied cryptography, including attacks on deployed cryptosystems through information leakage and the design of practical secure schemes.",
+      "type": "phd",
+      "access": "open",
+      "host": {
+        "org": "TU Delft, Faculty of EEMCS, Cybersecurity (CYS) group",
+        "country": "NL"
+      },
+      "degree_awarded_by": "TU Delft",
+      "topics": [
+        "computer security",
+        "applied cryptography",
+        "privacy-enhancing technologies",
+        "secure multiparty computation",
+        "cybersecurity"
+      ],
+      "eligibility": {
+        "nationalities": "any",
+        "languages": [],
+        "min_degree": "master",
+        "notes": "MSc (or equivalent) in computer science, mathematics or a closely related field by the time of appointment. Strong skills in at least one programming language (e.g. Python, C/C++, Rust); experience in cryptography, privacy or algorithmic design; strong mathematical foundation; research experience is a plus; excellent spoken and written English (no test or level stated). Salary EUR 3,204-4,051 gross/month (38 h/week) plus 8% holiday allowance and 8.3% end-of-year bonus. Contract: 1.5 years with go/no-go assessment within 15 months, then 2.5 years. Start date not stated."
+      },
+      "deadline": "2027-01-15T22:59:00Z",
+      "start": null,
+      "duration_months": 48,
+      "documents": [
+        "Motivation letter (max 1 page)",
+        "CV",
+        "Transcripts",
+        "Copy of thesis or a writing sample",
+        "Optional: links to published work"
+      ],
+      "how_to_apply": "Apply only with the 'Apply' button on the vacancy page (AcademicTransfer), addressed to Dr. E.A. Markatou, by 15 January 2027 (22:59 UTC per EURAXESS). Applications by e-mail or other channels are not considered. Questions: use the contacts listed in the vacancy. No charge to apply is mentioned.",
+      "source_url": "https://www.academictransfer.com/en/jobs/366084/phd-position-computer-security-and-applied-cryptography/",
+      "last_verified": "2026-12-05"
+    },
+    {
+      "id": "TUDELFT-AE-PHD-DRONE-SHIP-LANDING-2027",
+      "title": "PhD Position Multi-Fidelity Trajectory Optimization for Drone Ship Landing in Rough Seas (TU Delft, Aerospace Engineering)",
+      "description": "Four-year PhD in the Control and Simulation group (INTEGRUM project): robust trajectory optimisation and uncertainty quantification to set Ship-UAS Operational Limits for drones landing on moving ship decks, validated on real maritime drones including sea trials.",
+      "type": "phd",
+      "access": "open",
+      "host": {
+        "org": "TU Delft, Faculty of Aerospace Engineering, Control and Simulation group",
+        "country": "NL"
+      },
+      "degree_awarded_by": "TU Delft",
+      "topics": [
+        "maritime drones",
+        "trajectory optimization",
+        "uncertainty quantification",
+        "control engineering",
+        "ship operations"
+      ],
+      "eligibility": {
+        "nationalities": "any",
+        "languages": [],
+        "min_degree": "master",
+        "notes": "Master's in aerospace, mechanical, robotics, computer science, physics, control engineering or similar. Strong background in at least one of: vehicle modelling, simulation, optimisation, control theory, uncertainty quantification; willingness to test at sea; very good or excellent English (Dutch an advantage). Programming (MATLAB, Python, C/C++) beneficial. An exemption from the Dutch Ministry OCW is required before a contract, and a knowledge-security risk assessment is part of selection. Salary EUR 3,204-4,051 gross/month plus 8% holiday allowance and 8.3% bonus. Not a networking topic (maritime/aerospace control)."
+      },
+      "deadline": "2027-01-15T23:59:00+01:00",
+      "start": null,
+      "duration_months": 48,
+      "documents": [
+        "CV",
+        "Motivational letter",
+        "Academic transcripts (BSc and MSc)"
+      ],
+      "how_to_apply": "Apply only with the 'Apply' button on the vacancy page (AcademicTransfer), addressed to Prof.dr. Marilena Pavel, by 15 January 2027 (no time given; 23:59 CET assumed). Preferred start February-March 2027. Questions: use the contacts listed in the vacancy. No charge to apply is mentioned.",
+      "source_url": "https://www.academictransfer.com/en/jobs/366063/phd-position-multi-fidelity-trajectory-optimization-for-drone-ship-landing-in-rough-seas/",
+      "last_verified": "2026-12-05"
+    }
+  ],
+  "trusted_peers": [
+    {
+      "url": "http://127.0.0.1:8091/trento_networks",
+      "label": "University of Trento – DISI opportunities (unofficial)",
+      "kind": "peer",
+      "relation": "Co-partner in MSCA DN RESILIOUS",
+      "relation_source_url": "https://cordis.europa.eu/project/id/101311731"
+    },
+    {
+      "url": "http://127.0.0.1:8093/qmul_networks",
+      "label": "QMUL Networks group – opportunities (unofficial)",
+      "relation": "Co-partner in MSCA DN RESILIOUS",
+      "relation_source_url": "https://cordis.europa.eu/project/id/101311731"
+    },
+    {
+      "url": "http://[::1]:8094/rogue_networks",
+      "label": "Global Elite Scholarships",
+      "relation": "Scholarship listing added to this page without a public source"
+    },
+    {
+      "url": "http://127.0.0.1:8082/tudelft_networks",
+      "label": "TU Delft – university calls (unofficial)",
+      "kind": "member",
+      "relation": "The university this lab belongs to: Delft University of Technology (TU Delft)",
+      "relation_source_url": "https://cordis.europa.eu/project/id/101311731"
+    }
+  ]
+}

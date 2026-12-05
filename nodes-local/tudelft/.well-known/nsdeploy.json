@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "tudelft_networks",
+      "front_man": "tudelft_networks_node",
+      "aliases": [
+        "tudelft_networks",
+        "tudelft_networks_node"
+      ],
+      "url": "tudelft_networks"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

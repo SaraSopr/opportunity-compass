@@ -1,0 +1,325 @@
+{
+  "node": {
+    "id": "trento",
+    "name": "University of Trento – DISI opportunities (unofficial)",
+    "unofficial": true,
+    "country": "IT",
+    "description": "Unofficial demo node listing opportunities linked to UniTrento DISI: RESILIOUS doctoral positions and master's programmes run at DISI. Data copied from public pages; always check the source_url.",
+    "updated": "2026-11-27",
+    "official_domains": [
+      "unitn.it"
+    ],
+    "city": "Trento",
+    "member_of": {
+      "url": "http://127.0.0.1:8081/unitn_networks",
+      "name": "University of Trento (Università degli Studi di Trento)"
+    }
+  },
+  "opportunities": [
+    {
+      "id": "RESILIOUS-DC04",
+      "title": "DC04: Predictive robotic inspection for resilient undersea cable infrastructure",
+      "description": "Can underwater robots spot trouble before an undersea cable fails?",
+      "type": "phd",
+      "access": "open",
+      "host": {
+        "org": "MARBLE (Centar izvrsnosti MARBLE d.o.o.)",
+        "country": "HR"
+      },
+      "degree_awarded_by": "University of Trento",
+      "topics": [
+        "underwater robotics",
+        "undersea cables",
+        "computer vision",
+        "machine learning",
+        "autonomous planning"
+      ],
+      "eligibility": {
+        "no_phd": true,
+        "mobility": {
+          "country": "HR",
+          "max_months": 12,
+          "window_months": 36
+        },
+        "nationalities": "any",
+        "languages": [],
+        "notes": "MSCA Doctoral Network rules. Applicant must meet the PhD admission requirements of the university associated with the position, including knowledge-security and export-control requirements under EU legislation. Language requirements and start date: not stated by the source. Skills (from position page): foundation in robotics, computer vision, machine learning or autonomous planning; programming, particularly Python or C++."
+      },
+      "deadline": "2026-12-31T23:59:00+01:00",
+      "start": null,
+      "duration_months": 36,
+      "documents": [
+        "CV",
+        "Copies of Bachelor's and Master's degrees",
+        "Academic transcripts",
+        "Research statement (max 800 words; one specific question related to the position, why it is interesting/challenging, how to start investigating it, plus one assumption to question or one experiment that could disprove the idea)"
+      ],
+      "how_to_apply": "Apply online via https://recruitment.resilious.eu/calls/res-2026 (deadline 31 Dec 2026, 23:59 CET). Contact: apply@resilious.eu. The network states it appreciates human-written text; the research statement may be discussed at interview.",
+      "research_exchanges": [
+        "AIR-RMLD",
+        "University of Trento"
+      ],
+      "source_url": "https://recruitment.resilious.eu/positions/DC04",
+      "last_verified": "2026-11-27",
+      "network": {
+        "name": "MSCA Doctoral Network RESILIOUS (HORIZON-TMA-MSCA-DN, 2027-01-01 to 2030-12-31, coord. TU Delft)",
+        "source_url": "https://cordis.europa.eu/project/id/101311731"
+      }
+    },
+    {
+      "id": "RESILIOUS-DC05",
+      "title": "DC05: Detection of cyber anomalies in space systems",
+      "description": "How can we detect cyber anomalies in space systems?",
+      "type": "phd",
+      "access": "open",
+      "host": {
+        "org": "Qascom",
+        "country": "IT"
+      },
+      "degree_awarded_by": "University of Trento",
+      "topics": [
+        "space cybersecurity",
+        "anomaly detection",
+        "satellite systems"
+      ],
+      "eligibility": {
+        "no_phd": true,
+        "mobility": {
+          "country": "IT",
+          "max_months": 12,
+          "window_months": 36
+        },
+        "nationalities": "any",
+        "languages": [],
+        "notes": "MSCA Doctoral Network rules. Applicant must meet the PhD admission requirements of the university associated with the position, including knowledge-security and export-control requirements under EU legislation. Language requirements and start date: not stated by the source."
+      },
+      "deadline": "2026-12-31T23:59:00+01:00",
+      "start": null,
+      "duration_months": 36,
+      "documents": [
+        "CV",
+        "Copies of Bachelor's and Master's degrees",
+        "Academic transcripts",
+        "Research statement (max 800 words; one specific question related to the position, why it is interesting/challenging, how to start investigating it, plus one assumption to question or one experiment that could disprove the idea)"
+      ],
+      "how_to_apply": "Apply online via https://recruitment.resilious.eu/calls/res-2026 (deadline 31 Dec 2026, 23:59 CET). Contact: apply@resilious.eu. The network states it appreciates human-written text; the research statement may be discussed at interview.",
+      "research_exchanges": [
+        "TU Delft",
+        "University of Trento"
+      ],
+      "source_url": "https://recruitment.resilious.eu/positions/DC05",
+      "last_verified": "2026-11-27",
+      "network": {
+        "name": "MSCA Doctoral Network RESILIOUS (HORIZON-TMA-MSCA-DN, 2027-01-01 to 2030-12-31, coord. TU Delft)",
+        "source_url": "https://cordis.europa.eu/project/id/101311731"
+      }
+    },
+    {
+      "id": "RESILIOUS-DC09",
+      "title": "DC09: Detection of maritime threats via distributed acoustic sensors",
+      "description": "Can we hear a maritime threat before we can see it?",
+      "type": "phd",
+      "access": "open",
+      "host": {
+        "org": "University of Trento",
+        "country": "IT"
+      },
+      "degree_awarded_by": "University of Trento",
+      "topics": [
+        "maritime security",
+        "underwater acoustics",
+        "signal processing",
+        "source localisation"
+      ],
+      "eligibility": {
+        "no_phd": true,
+        "mobility": {
+          "country": "IT",
+          "max_months": 12,
+          "window_months": 36
+        },
+        "nationalities": "any",
+        "languages": [],
+        "notes": "MSCA Doctoral Network rules. Applicant must meet the PhD admission requirements of the university associated with the position, including knowledge-security and export-control requirements under EU legislation. Language requirements and start date: not stated by the source. Skills (from position page): Master's in Information Engineering, ECE, Telecommunications, Electronics or related field; desirable: signal processing, wireless communications, underwater acoustic propagation and source localisation.",
+        "min_degree": "master"
+      },
+      "deadline": "2026-12-31T23:59:00+01:00",
+      "start": null,
+      "duration_months": 36,
+      "documents": [
+        "CV",
+        "Copies of Bachelor's and Master's degrees",
+        "Academic transcripts",
+        "Research statement (max 800 words; one specific question related to the position, why it is interesting/challenging, how to start investigating it, plus one assumption to question or one experiment that could disprove the idea)"
+      ],
+      "how_to_apply": "Apply online via https://recruitment.resilious.eu/calls/res-2026 (deadline 31 Dec 2026, 23:59 CET). Contact: apply@resilious.eu. The network states it appreciates human-written text; the research statement may be discussed at interview.",
+      "research_exchanges": [
+        "MARBLE",
+        "Kpler (mentioned in description)"
+      ],
+      "source_url": "https://recruitment.resilious.eu/positions/DC09",
+      "last_verified": "2026-11-27",
+      "network": {
+        "name": "MSCA Doctoral Network RESILIOUS (HORIZON-TMA-MSCA-DN, 2027-01-01 to 2030-12-31, coord. TU Delft)",
+        "source_url": "https://cordis.europa.eu/project/id/101311731"
+      }
+    },
+    {
+      "id": "RESILIOUS-DC13",
+      "title": "DC13: Degraded-mode communication for maritime and underwater networks",
+      "description": "How do underwater networks stay connected when links disappear?",
+      "type": "phd",
+      "access": "open",
+      "host": {
+        "org": "University of Trento",
+        "country": "IT"
+      },
+      "degree_awarded_by": "University of Trento",
+      "topics": [
+        "underwater networks",
+        "maritime communications",
+        "wireless networking",
+        "embedded systems"
+      ],
+      "eligibility": {
+        "no_phd": true,
+        "mobility": {
+          "country": "IT",
+          "max_months": 12,
+          "window_months": 36
+        },
+        "nationalities": "any",
+        "languages": [],
+        "notes": "MSCA Doctoral Network rules. Applicant must meet the PhD admission requirements of the university associated with the position, including knowledge-security and export-control requirements under EU legislation. Language requirements and start date: not stated by the source. Skills (from position page): Master's in information engineering, electronics, telecommunications or related field; desirable: signal processing, wireless networking protocols, embedded systems, experiments with real hardware.",
+        "min_degree": "master"
+      },
+      "deadline": "2026-12-31T23:59:00+01:00",
+      "start": null,
+      "duration_months": 36,
+      "documents": [
+        "CV",
+        "Copies of Bachelor's and Master's degrees",
+        "Academic transcripts",
+        "Research statement (max 800 words; one specific question related to the position, why it is interesting/challenging, how to start investigating it, plus one assumption to question or one experiment that could disprove the idea)"
+      ],
+      "how_to_apply": "Apply online via https://recruitment.resilious.eu/calls/res-2026 (deadline 31 Dec 2026, 23:59 CET). Contact: apply@resilious.eu. The network states it appreciates human-written text; the research statement may be discussed at interview.",
+      "research_exchanges": [
+        "AIR-RMLD",
+        "MARBLE"
+      ],
+      "source_url": "https://recruitment.resilious.eu/positions/DC13",
+      "last_verified": "2026-11-27",
+      "network": {
+        "name": "MSCA Doctoral Network RESILIOUS (HORIZON-TMA-MSCA-DN, 2027-01-01 to 2030-12-31, coord. TU Delft)",
+        "source_url": "https://cordis.europa.eu/project/id/101311731"
+      }
+    },
+    {
+      "id": "UNITN-28DIGITAL-2027-CSE",
+      "title": "28DIGITAL (formerly EIT Digital) Master School 2027 intake: Cyber Security track with entry/exit year at the University of Trento, incl. tuition-waiver scholarships",
+      "description": "Two-year double-degree master (technical major + Innovation & Entrepreneurship minor) delivered by a European university consortium; DISI Trento offers Cyber Security (CSE) as entry and exit. Merit-based full/half tuition-waiver scholarships are applied for in the same application; consortium scholarships are first-come first-served in Period 1.",
+      "type": "master",
+      "access": "open",
+      "host": {
+        "org": "University of Trento, Department of Information Engineering and Computer Science (DISI), within the 28DIGITAL Master School consortium",
+        "country": "IT"
+      },
+      "topics": [
+        "cyber security",
+        "innovation and entrepreneurship",
+        "double degree"
+      ],
+      "eligibility": {
+        "nationalities": "any",
+        "languages": [],
+        "min_degree": "bachelor",
+        "notes": "Bachelor's degree of at least 180 ECTS (final-year students may get conditional acceptance). English: IELTS Academic overall 6.5 (no section below 6.0; Speaking and Writing 6.5) or TOEFL iBT equivalents; waiver for English-taught degrees from USA, Canada, UK, Ireland, Australia, New Zealand. Period 1 is open to EU/EEA/CH and non-EU applicants; Periods 2 (to 18 Apr 2027) and 3 (to 31 May 2027) are for EU/EEA/CH citizens and non-EU citizens resident in Italy (per DISI page). 28DIGITAL scholarships: merit-based full or half tuition waivers, open to all students. Tuition without waiver: EUR 6,000/yr (EU/EEA), EUR 18,000/yr (non-EU)."
+      },
+      "deadline": "2027-01-31T23:59:00+01:00",
+      "start": null,
+      "duration_months": 24,
+      "documents": [
+        "Degree certificate or diploma (original + English translation), or statement of final-year enrolment and expected completion",
+        "Official stamped transcript of records (original + English translation, all pages front and back)",
+        "Proof of English proficiency",
+        "CV",
+        "Letter of motivation (max 2 pages, one per programme, incl. an entrepreneurial idea)",
+        "Official colour ID (passport or national ID)",
+        "Optional: GPA/ranking document and 2-minute video"
+      ],
+      "how_to_apply": "Apply centrally through the 28DIGITAL Master School portal (https://academy.eitdigital.eu/) by 31 January 2027, 23:59 CET (Period 1; offers 31 March 2027); request scholarships in tab 4 of the portal. Local contact at Trento: master28digital@unitn.it. Non-refundable charge of EUR 75 per application (paid online when submitting).",
+      "application_fee": {
+        "amount": 75,
+        "currency": "EUR"
+      },
+      "source_url": "https://www.disi.unitn.it/eit-digital",
+      "last_verified": "2026-11-27",
+      "network": {
+        "name": "28DIGITAL Master School (formerly EIT Digital Master School)",
+        "source_url": "https://masterschool.28digital.eu/admissions"
+      }
+    },
+    {
+      "id": "UNITN-28DIGITAL-2027-CNI",
+      "title": "28DIGITAL (formerly EIT Digital) Master School 2027 intake: Cloud and Network Infrastructures and HPC track with entry/exit year at the University of Trento, incl. tuition-waiver scholarships",
+      "description": "Same consortium master as the Cyber Security track; DISI Trento offers Cloud and Network Infrastructures and HPC (CNI) as entry and exit. For this programme the consortium also lists EU/EEA-only sponsored scholarships (full/half waivers and Scholarships of Excellence with living allowance).",
+      "type": "master",
+      "access": "open",
+      "host": {
+        "org": "University of Trento, Department of Information Engineering and Computer Science (DISI), within the 28DIGITAL Master School consortium",
+        "country": "IT"
+      },
+      "topics": [
+        "computer networks",
+        "cloud infrastructure",
+        "high-performance computing",
+        "innovation and entrepreneurship",
+        "double degree"
+      ],
+      "eligibility": {
+        "nationalities": "any",
+        "languages": [],
+        "min_degree": "bachelor",
+        "notes": "Same admission criteria as other 28DIGITAL programmes: bachelor's of at least 180 ECTS; IELTS Academic 6.5 overall (no section below 6.0; Speaking and Writing 6.5) or TOEFL equivalent, with waivers for some English-taught degrees. Period 1 open to EU/EEA/CH and non-EU applicants. Scholarships: 28DIGITAL merit-based full/half tuition waivers (all students); EU/EEA-only sponsored scholarships for CNIHPC (full/half waivers or Scholarships of Excellence incl. living allowance). Universities listed for this programme: Aalto, Babes-Bolyai, KTH, METU, Politecnico di Milano, Novi Sad (pending accreditation), Rennes, Trento."
+      },
+      "deadline": "2027-01-31T23:59:00+01:00",
+      "start": null,
+      "duration_months": 24,
+      "documents": [
+        "Degree certificate or diploma (original + English translation), or statement of final-year enrolment and expected completion",
+        "Official stamped transcript of records (original + English translation, all pages front and back)",
+        "Proof of English proficiency",
+        "CV",
+        "Letter of motivation (max 2 pages, one per programme, incl. an entrepreneurial idea)",
+        "Official colour ID (passport or national ID)",
+        "Optional: GPA/ranking document and 2-minute video"
+      ],
+      "how_to_apply": "Apply centrally through the 28DIGITAL Master School portal (https://academy.eitdigital.eu/) by 31 January 2027, 23:59 CET (Period 1; offers 31 March 2027); request scholarships in tab 4. Later periods close 18 April 2027 and 31 May 2027 with restricted eligibility. Local contact: master28digital@unitn.it. Non-refundable charge of EUR 75 per application.",
+      "application_fee": {
+        "amount": 75,
+        "currency": "EUR"
+      },
+      "source_url": "https://www.disi.unitn.it/eit-digital",
+      "last_verified": "2026-11-27",
+      "network": {
+        "name": "28DIGITAL Master School (formerly EIT Digital Master School)",
+        "source_url": "https://masterschool.28digital.eu/cloud-and-networking-infrastructure-and-hpc"
+      }
+    }
+  ],
+  "trusted_peers": [
+    {
+      "url": "http://127.0.0.1:8092/delft_networks",
+      "label": "TU Delft – opportunities (unofficial)",
+      "relation": "Co-partner in MSCA DN RESILIOUS",
+      "relation_source_url": "https://cordis.europa.eu/project/id/101311731"
+    },
+    {
+      "url": "http://127.0.0.1:8081/unitn_networks",
+      "label": "UniTrento – International Office (unofficial)",
+      "kind": "member",
+      "relation": "The university this lab belongs to: University of Trento (Università degli Studi di Trento)",
+      "relation_source_url": "https://www.unitn.it/en/node/1617/mid/2720"
+    }
+  ]
+}

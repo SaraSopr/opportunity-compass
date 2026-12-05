@@ -102,7 +102,7 @@ const hocon = join(out, "opportunity_compass.hocon");
 writeFileSync(hocon, swap(readFileSync(hocon, "utf8")));
 const manifestFile = join(out, "agent-manifest.json");
 const manifest = JSON.parse(swap(readFileSync(manifestFile, "utf8")));
-manifest.allowed_peers = [LIVE.unitn, LIVE.trento, LIVE.delft];
+manifest.allowed_peers = [LIVE.unitn, LIVE.trento, LIVE.delft, "https://deadline-desk-agent.pages.dev"];
 writeFileSync(manifestFile, JSON.stringify(manifest, null, 2) + "\n");
 console.log(`\n== compass -> ${COMPASS}`);
 execFileSync(process.execPath, [BUILD, hocon, "--manifest", manifestFile], { stdio: "inherit", cwd: ROOT });

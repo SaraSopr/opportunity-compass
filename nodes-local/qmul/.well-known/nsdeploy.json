@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "qmul_networks",
+      "front_man": "qmul_networks_node",
+      "aliases": [
+        "qmul_networks",
+        "qmul_networks_node"
+      ],
+      "url": "qmul_networks"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

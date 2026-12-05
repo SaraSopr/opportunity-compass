@@ -1,0 +1,76 @@
+{
+  "brand": "University of Waikato – Computing opportunities (unofficial) – Opportunity Kit",
+  "networks": [
+    {
+      "name": "waikato_networks",
+      "front_man": "waikato_networks_node",
+      "hocon": "./waikato_networks.network.json",
+      "description": "Research opportunities from public pages, with eligibility rules as published, deadlines and sources.",
+      "tags": [
+        "agentified-website",
+        "opportunity-kit"
+      ],
+      "sample_queries": [
+        "Which open scholarship positions are listed here, and what are their deadlines?",
+        "I have a master's degree. Am I eligible for WAIKATO-UOW-DOCTORAL-SCHOLARSHIP-2027, and which documents does it need?",
+        "Is there a position on quantum computing here?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Page-local read actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "waikato_networks",
+    "front_man": "waikato_networks_node",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2F5E2A"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "waikato_networks",
+        "front_man": "waikato_networks_node",
+        "aliases": [
+          "waikato_networks",
+          "waikato_networks_node"
+        ],
+        "url": "waikato_networks"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_opportunities",
+      "get_opportunity"
+    ]
+  }
+}

@@ -16,6 +16,7 @@
         "Which of the calls found are about Internet governance?",
         "Ask the Trento lab: do its partner labs have PhD positions on satellite networks?",
         "Ask the University of Trento: which of its calls are still open to a recent graduate?",
+        "Ask Deadline Desk: which data-science hackathons close in the next eight weeks?",
         "Can you apply to DC13 for me?"
       ]
     }
@@ -28,14 +29,15 @@
   "allowed_peers": [
     "http://127.0.0.1:8081",
     "http://127.0.0.1:8091",
-    "http://127.0.0.1:8092"
+    "http://127.0.0.1:8092",
+    "https://deadline-desk-agent.pages.dev"
   ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [
       "http://[::1]:8094"
     ],
-    "note": "The assistant asks only the nodes in allowed_peers, after the visitor agrees. Compass's own code also declines any node it did not reach in the visitor's search or that it blocked."
+    "note": "The assistant asks only the nodes in allowed_peers, after the visitor agrees. Compass's own code also declines any node it did not reach in the visitor's search or that it blocked. Deadline Desk, another challenge site, is the one partner outside the crawl: it is asked only about contests and hackathons."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",

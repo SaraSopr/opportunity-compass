@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "unitn_networks",
+      "front_man": "unitn_networks_node",
+      "aliases": [
+        "unitn_networks",
+        "unitn_networks_node"
+      ],
+      "url": "unitn_networks"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

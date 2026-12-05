@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "trento_networks",
+      "front_man": "trento_networks_node",
+      "aliases": [
+        "trento_networks",
+        "trento_networks_node"
+      ],
+      "url": "trento_networks"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
