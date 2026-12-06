@@ -50,7 +50,7 @@ Every opportunity must have an https `source_url` and a `last_verified` date.
 
 ### The crawl
 
-- Compass starts at the entry node in `compass/config.json` and follows trust links breadth first. It visits each node once, so cycles cannot loop, and it stops at the hop limit in the config.
+- Compass starts from the visitor's own university node, from any node picked under "Start from", or from a node address the visitor types (https only). If the university has no node, Compass says so and starts from the `entry` in `compass/config.json`, the University of Trento node. It then follows trust links breadth first. It visits each node once, so cycles cannot loop, and it stops at the hop limit in the config.
 - Before each new origin is contacted, a consent card asks. A declined node is not contacted. A node that does not answer within 8 seconds shows as "didn't respond".
 - Transport is the challenge runtime's `ActionBridgeClient`. Compass reads the node's public `agent-manifest.json`, loads its `bridge/action-bridge.html` in a hidden frame on the node's origin, and runs the shared read `list_opportunities`.
 - The request carries only the action name and a page size. Your topic and profile are never part of it; topic matching happens in your browser.
@@ -70,7 +70,7 @@ Every opportunity must have an https `source_url` and a `last_verified` date.
 
 ### The assistant and agent-to-agent calls
 
-Compass also asks one site outside its own network: [Deadline Desk](https://deadline-desk-agent.pages.dev/), another team's challenge site that lists open contests and hackathons. When a visitor asks about those, the assistant asks Deadline Desk's network, after a consent card, and passes on its calls with their links. Compass covers research calls; Deadline Desk covers contests.
+Compass also asks one site outside its own network: [Deadline Desk](https://deadline-desk-agent.pages.dev/), another team's challenge site that lists open contests and hackathons. When a visitor asks about those, the assistant asks Deadline Desk's network, after a consent card, and passes on its calls with their links. The assistant picks the site by the question: research questions go to the lab and university nodes, and contests and hackathons go to Deadline Desk.
 
 Compass's assistant runs on the challenge runtime, in your browser, on your own model key. It answers questions about the calls the code already found. It can ask a lab's own agent, and that agent can ask the labs it trusts. Every hop is a separate consent card naming the origin and the request, and every decision goes into the receipt. Compass also declines by code any host that was not part of your latest search, and any request that looks like it contains an email address or phone number.
 

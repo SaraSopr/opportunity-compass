@@ -96,3 +96,15 @@ node $SKILL/scripts/check_partner.mjs https://trento.example/trento_networks
 ```
 
 The second command (without `--origin`) checks that other nodes can call yours.
+
+## Checking the data before a refresh or deploy
+
+```shell
+node kit/check-data.mjs [--today YYYY-MM-DD]
+```
+
+Reads the node files in `data/` (not `rogue`) and prints, per node, the calls closing within 14 days,
+the calls already closed, the rolling calls, the calls whose `last_verified` is older than 30 days and
+nodes with no open call. It also gives the date from which the site's default topic would show no open
+call on the live nodes (unitn, trento, delft), and a one-line summary at the end. Exit code 1 if a live
+node has no open call, so CI can flag it. `--today` simulates another date.
