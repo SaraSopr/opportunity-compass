@@ -653,6 +653,11 @@ test("a custom start node: https only (or http on this computer), no credentials
     assert.equal(r.ok, false, url);
     assert.ok(r.error.length > 10, url);
   }
+  // Non-web schemes get their own message, not the plain-http one.
+  for (const url of ["ftp://lab.org/x", "javascript:alert(1)", "data:text/html,hi"]) {
+    assert.equal(checkNodeUrl(url).error, "Use a web address that starts with https://", url);
+  }
+  assert.match(checkNodeUrl("http://lab.org/x_networks").error, /plain http/);
   const unknown = chooseStart(config, { university: "unitn", start: "custom", startUrl: "https://newlab.github.io/newlab_networks" });
   assert.deepEqual([unknown.url, unknown.known, unknown.how, unknown.name], ["https://newlab.github.io/newlab_networks", false, "custom", "newlab.github.io"]);
   const knownTyped = chooseStart(config, { start: "custom", startUrl: "http://127.0.0.1:8092/delft_networks" });
